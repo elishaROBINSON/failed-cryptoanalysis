@@ -1,5 +1,6 @@
 """Typeset the HTML manuscript with local Chromium and qpdf 11 or later."""
 
+import argparse
 import json
 import os
 import re
@@ -15,7 +16,10 @@ def pdf_objects(pdf, selector):
 
 
 def main():
-    paper_dir = Path(__file__).resolve().parents[1] / "paper"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", nargs="?", type=Path, help="Directory containing paper.html")
+    args = parser.parse_args()
+    paper_dir = args.directory.resolve() if args.directory else Path(__file__).resolve().parents[1] / "paper"
     # Use an unconfigured binary when available. Desktop launchers may inject URLs.
     browser = os.environ.get("CHROMIUM") or shutil.which("/usr/lib/chromium/chromium")
     browser = browser or shutil.which("chromium") or shutil.which("google-chrome")
@@ -31,7 +35,7 @@ def main():
             [
                 browser, "--headless", "--disable-gpu", "--disable-background-networking",
                 "--disable-component-update", "--disable-sync", "--no-first-run",
-                "--proxy-server=socks5://127.0.0.1:1",
+                "--proxy-server=socks5://localhost:1",
                 f"--user-data-dir={work / 'profile'}", "--no-pdf-header-footer",
                 f"--print-to-pdf={pdf}", source.as_uri(),
             ],
@@ -48,7 +52,8 @@ def main():
         metadata = pdf_objects(pdf, ",".join(ref.split()[:2]))
         info = metadata["obj:" + ref]["value"]
         info["/Author"] = "u:" + author.group(1)
-        for key in ("/CreationDate", "/ModDate"):
+        # Keep bibliographic fields only. Chromium's defaults reveal its host and version.
+        for key in ("/CreationDate", "/ModDate", "/Creator", "/Producer"):
             info.pop(key, None)
         update = work / "metadata.json"
         update.write_text(json.dumps({"qpdf": [{"jsonversion": 2}, metadata]}))

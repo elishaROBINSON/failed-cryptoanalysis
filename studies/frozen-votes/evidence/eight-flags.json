@@ -1,0 +1,101 @@
+{
+  "groups": [
+    {
+      "group": 1,
+      "n_per_class": 4096,
+      "margins_winner_control": {
+        "conditional-parity": [
+          127,
+          121
+        ],
+        "multilayer-parity": [
+          244,
+          206
+        ],
+        "paired-layer": [
+          227,
+          191
+        ],
+        "absolute-offset": [
+          214,
+          183
+        ],
+        "large-prototype": [
+          235,
+          237
+        ],
+        "small-prototype": [
+          226,
+          223
+        ],
+        "blend": [
+          259,
+          232
+        ],
+        "active-mask": [
+          215,
+          190
+        ]
+      },
+      "paired_layer_large_prototype_intersection": [
+        6,
+        12
+      ]
+    },
+    {
+      "group": 2,
+      "n_per_class": 4096,
+      "margins_winner_control": {
+        "conditional-parity": [
+          136,
+          128
+        ],
+        "multilayer-parity": [
+          216,
+          208
+        ],
+        "paired-layer": [
+          219,
+          201
+        ],
+        "absolute-offset": [
+          190,
+          186
+        ],
+        "large-prototype": [
+          239,
+          217
+        ],
+        "small-prototype": [
+          207,
+          193
+        ],
+        "blend": [
+          231,
+          237
+        ],
+        "active-mask": [
+          224,
+          195
+        ]
+      },
+      "paired_layer_large_prototype_intersection": [
+        14,
+        11
+      ]
+    }
+  ],
+  "source_grade_sha256": {
+    "conditional-parity": "d12033665ed7c24148d18882209d99cac59ab50bba4d2fc8721295560cbbeb2c",
+    "multilayer-parity": "1dcafc3078de59ddea4603a8d3f521cd3d1ccbc31ff3ded7ddec904624c9946e",
+    "paired-layer": "5baab12971ab8cfdee860029a0f69f8557e731f0f8d2e7fa7066f00d48acb3a6",
+    "absolute-offset": "be48bd0dc9939b550ffa4b42ed0fe1e3634b81c0ee12b721830dad630509f331",
+    "large-prototype": "26477026e443381e286bd80ca3d264ec816d3635b133c6b12d1a5390973c22a4",
+    "small-prototype": "26477026e443381e286bd80ca3d264ec816d3635b133c6b12d1a5390973c22a4",
+    "blend": "d913339c06b684d36ee7f585fe910b1b634e35442a147cd7936e6d5149df4b92",
+    "active-mask": "41e5229fd3a2591de4c05cdf5a827cc3ea75564b6800f1162772418015516080"
+  },
+  "construction_review_sha256": "21921bf31db8481af9e0fa871dd81bce2c1b25d3b82bc89536845a7724683f7a",
+  "control_construction": "HMAC replacement Merkle root",
+  "cohort_role": "two historical training-population slices"
+}

@@ -1,0 +1,94 @@
+{
+  "heatmap_attempts": 24,
+  "heatmap_completed": 21,
+  "recurrent_design_settings": 18,
+  "recurrent_design_seeds": 2,
+  "ledger_sha256": {
+    "heatmap": "9a8fe7ac259f66104af67a5967b98bdd340fa0a3ef74a88275fbbb363af7209d",
+    "recurrent": "475606c51238ae83de1130fbfcdbb99f0b75c41ff0388514d11c94f5cb1b992e"
+  },
+  "partial_sha": {
+    "headers": 42048,
+    "fit_groups": 175,
+    "calibration_groups": 30,
+    "replication_groups": 88,
+    "proposal_size": 256,
+    "retained": 224,
+    "second_sha_prefix_rounds": 0,
+    "lookup_round_equivalents_per_proposal": 48,
+    "stage0_digest_evaluations": 16664238,
+    "replication_digest_evaluations": 19286784,
+    "original_gains_bits": {
+      "same_pool": [
+        0.026036,
+        0.005627,
+        0.063161
+      ],
+      "round_cost": [
+        -0.086964,
+        -0.131975,
+        -0.029709
+      ],
+      "round_and_lookup_cost": [
+        -0.576459,
+        -0.627243,
+        -0.509958
+      ],
+      "fixed_scorer": [
+        0.009199,
+        -0.014018,
+        0.030719
+      ]
+    },
+    "new_pool_points_bits": [
+      -0.012586,
+      0.010225,
+      -0.011708
+    ],
+    "combined_new_pools_bits": [
+      -0.00469,
+      -0.018167,
+      0.005149
+    ],
+    "decoded_target_hits": 0,
+    "source_report_sha256": "5690be0366a64f93fe4146cc5a1ee38ac0408c4ea911e97ed8c5bc6d4629675d"
+  },
+  "logical_routes": [
+    {
+      "trial": "primary",
+      "jobs": 426,
+      "parent_hash_groups": 32,
+      "routes": 6,
+      "candidates_per_route_job": 4096,
+      "total_evaluations": 10469376,
+      "network_hits": 0,
+      "oracle_bits": 2.6396698707997377,
+      "iid_mean_bits": 2.397361334089834,
+      "null_draws": 20000,
+      "nominal_upper_tail": 0.021448927553622318,
+      "source_summary_sha256": "70e1e9e7251d57e21056a66904e75c3578b88b884e3603179b2704c895c62211"
+    },
+    {
+      "trial": "replica",
+      "jobs": 426,
+      "parent_hash_groups": 32,
+      "routes": 6,
+      "candidates_per_route_job": 4096,
+      "total_evaluations": 10469376,
+      "network_hits": 0,
+      "oracle_bits": 2.484758761359995,
+      "iid_mean_bits": 2.3984261797178803,
+      "null_draws": 20000,
+      "nominal_upper_tail": 0.23348832558372082,
+      "source_summary_sha256": "c2361e57d8453ce4714b3b02da34ed26717b51c2142f329b13b8b6dd959ef9bd"
+    }
+  ],
+  "heatmap_development_jobs": 227,
+  "heatmap_development_previous_hash_groups": 7,
+  "heatmap_development_candidates": 464896,
+  "recurrent_design_previous_hash_groups": 16,
+  "primary_candidates_per_job": 2048,
+  "fixed_primary_selection_per_job": 205,
+  "recurrent_generated_per_job": 205,
+  "heatmap_evaluator_default_generated_per_job": 256
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Research archive">
+<title>Selection and work accounting in SHA256d candidate ranking</title>
+<style>
+  :root { color: #191b1c; background: #fff; font: 11.3pt/1.38 "Liberation Serif", Georgia, serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 46rem; padding: 2.5rem 1.5rem; }
+  h1, h2, h3, p, table, ol { margin: 0; }
+  h1 { font-size: 2.05rem; line-height: 1.08; letter-spacing: -.02em; margin-bottom: .48rem; }
+  h2 { font-size: 1.38rem; line-height: 1.16; margin: 1.15rem 0 .38rem; }
+  h3 { font-size: 1.08rem; line-height: 1.22; margin: .8rem 0 .28rem; }
+  p + p { margin-top: .44rem; }
+  header { border-top: 2.5px solid #222; padding-top: .85rem; }
+  .byline { font-size: 1.13rem; }
+  .pub, .note, caption, .references { font-size: .91rem; }
+  .pub { margin-top: .12rem; }
+  .abstract { margin: 1.1rem 0 .5rem; }
+  .abstract h2 { font-size: 1.05rem; }
+  .leaf + .leaf { margin-top: 2rem; }
+  .eq { text-align: center; margin: .65rem 0; font-size: 1.07rem; }
+  sup, sub { font-size: .72em; line-height: 0; }
+  figure { margin: .75rem 0 .6rem; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; font-size: .97rem; }
+  caption { text-align: left; padding: 0 0 .32rem; line-height: 1.3; }
+  th, td { text-align: right; padding: .18rem .36rem; }
+  th:first-child, td:first-child, .label { text-align: left; }
+  th { border-top: 1.5px solid #222; border-bottom: 1px solid #777; vertical-align: bottom; font-weight: 600; }
+  tbody tr:last-child td { border-bottom: 1.5px solid #222; }
+  tr.group td { border-top: 1px solid #aaa; }
+  .note { margin: .4rem 0; }
+  code { font: .82em "Liberation Mono", monospace; }
+  a { color: #184663; text-underline-offset: .15em; }
+  .references { margin: .4rem 0 0; padding-left: 1.45rem; }
+  li { margin: .23rem 0; padding-left: .1rem; }
+  @page { size: A4; margin: 20mm 24mm 19mm;
+    @bottom-left { content: "Research archive  ·  Selection and work accounting"; font: 8.4pt "Liberation Serif", serif; color: #494c4e; }
+    @bottom-right { content: counter(page); font: 9pt "Liberation Serif", serif; }
+  }
+  @media print {
+    :root { font-size: 11.15pt; }
+    body { max-width: none; padding: 0; }
+    .leaf + .leaf { break-before: page; margin-top: 0; }
+    .leaf > h2:first-child { margin-top: 0; }
+    figure, .eq { break-inside: avoid; }
+    h2, h3, caption { break-after: avoid; }
+    a { color: inherit; text-decoration: none; }
+    .scroll { overflow: visible; }
+    p { orphans: 2; widows: 2; }
+  }
+</style>
+</head>
+<body><main>
+<section class="leaf">
+<header><h1>Selection and work accounting in SHA256d candidate ranking</h1><p class="pub">Research report · 1 December 2026</p></header>
+<div class="abstract"><h2>Abstract</h2>
+<p>Four earlier attempts to prioritize Bitcoin-shaped hash inputs produced apparent gains under different comparisons. A byte-level model’s best screen found 35 eight-zero-bit hashes against a fixed comparator’s 18. The selected configuration subsequently tied that comparator over three locked training seeds. Two full-digest model campaigns produced improvements below their one-bit requirement in both evaluation modes. A partial-hash selector gained 0.0260 bits in one candidate pool but averaged −0.0047 bits in three new pools, and its round-matched comparison was already negative. Finally, an apparent excess for a selector allowed to see outcomes failed a one-shot route replication. The studies identify several ways a favorable number can arise before a miner has saved any work.</p></div>
+<h2>1. Selection on a sparse endpoint</h2>
+<p>The first experiment trained a byte-level transformer to score unseen synthetic Bitcoin-shaped templates and candidate fields. Its primary endpoint was a full double-SHA-256 digest with at least eight leading zero bits. Each run ranked the same validation candidates before their outcomes were joined. The within-template top tenth contained 5,263 of 52,428 candidates across 277 templates. A deterministic random ranking selected 18 hits. The expected random count conditional on these validation pools was 19.37. The eight-bit target was chosen to obtain measurable counts.</p>
+<p>The ledger lists 101 screening attempts, including a makeup. One attempt ended before evaluation. The other 100 have numerical grades totaling 1,914 selected hits across repeated uses of the same candidates, or 19.14 per graded run. A historical summary reported 18.9505, which equals 1,914 divided by all 101 attempts. The missing grade is an execution failure and has no observed hit count. Forty-nine measured runs beat 18, and seven reached at least 1.5× that comparator.</p>
+<p>The maximum was 35/18 = 1.9444× with a within-run template-bootstrap interval of [1.1154, 3.5562]. Selecting the maximum after inspecting many correlated runs changes its interpretation [1]. Four configurations then underwent three 1,800-second retrainings each. The confirmation seeds differed from the promoted screen seeds. All confirmations reused the same validation templates. Qualification required all three point estimates and the combined interval’s lower limit to exceed one.</p>
+<figure><table><caption><b>Table 1.</b> Locked confirmations on the synthetic benchmark. Hit counts sum three evaluations of the same validation cohort. The comparator total of 54 repeats the same 18-hit random ranking three times.</caption><thead><tr><th>Configuration</th><th>Model / random</th><th>Ratio</th><th>Grouped 95% interval</th></tr></thead><tbody>
+<tr><td>Selected auxiliary-loss model</td><td>54 / 54</td><td>1.000</td><td>[0.598, 1.901]</td></tr>
+<tr><td>Untied weights</td><td>52 / 54</td><td>0.963</td><td>[0.587, 1.758]</td></tr>
+<tr><td>Rotary-position variant</td><td>63 / 54</td><td>1.167</td><td>[0.756, 2.030]</td></tr>
+<tr><td>Baseline model</td><td>66 / 54</td><td>1.222</td><td>[0.800, 2.152]</td></tr></tbody></table></figure>
+<p>The largest screen and the tied first row share the same model revision. None of the four configurations qualified. The sealed test remained unopened.</p>
+</section>
+<section class="leaf"><h2>2. Ranking by the complete digest</h2>
+<p>Two subsequent campaigns used captured mining jobs and complete 256-bit hashes. For each job, let <i>R</i> and <i>M</i> be the smallest numeric digest found by the random and model arms at their respective comparison budgets. The reported gain was the mean across jobs of log<sub>2</sub>((<i>R</i> + 1)/(<i>M</i> + 1)). Positive gain describes a smaller best hash. At matched candidate count, the study’s goal of one bit corresponds to a factor of two in this geometric comparison. Block success and hardware energy are separate endpoints.</p>
+<p>One arm ranked an existing candidate pool. The other generated legal proposals. The heatmap campaign had 24 attempts and 21 completed evaluations, with 433,152 training candidates. Its 464,896 development candidates came from just 227 jobs in seven previous-block-hash groups. The recurrent exact-factor study used 16 design groups and completed 18 settings with two seeds each. Both primary fixed-pool comparisons selected 205 of 2,048 candidates per job. The heatmap evaluator’s default was 256 generated proposals per job. The recurrent runs generated 205. The intervals resample groups, so the number of candidates overstates the number of independent units. The repeated studies used different cohorts and designs. The table shows each arm’s individual maximum across its own campaign.</p>
+<figure><table><caption><b>Table 2.</b> Largest mean best-digest gain in bits, with its run’s grouped interval. The two maxima within each row came from different evaluations. These intervals describe the selected run before accounting for the search across configurations.</caption><thead><tr><th>Campaign</th><th>Evaluations</th><th>Fixed pool</th><th>Generated proposals</th></tr></thead><tbody>
+<tr><td>Learned heatmaps</td><td>21</td><td>+0.2781 [0.0920, 0.7848]</td><td>+0.3765 [0.1392, 0.8170]</td></tr>
+<tr><td>Recurrent beliefs</td><td>36</td><td>+0.1383 [−0.0658, 0.3649]</td><td>+0.2750 [0.0186, 0.5863]</td></tr>
+</tbody></table></figure>
+<p>Both campaigns required at least one bit in both arms, alongside other checks. Every observed maximum was below one bit. The evaluated model and random arms recorded zero hits at decoded network targets. The 57 rows released here contain aggregate comparisons, with no candidate or job records.</p>
+<h2>3. A positive filter result under four budgets</h2>
+<p>A separate train-only audit used 42,048 historical headers in 293 chronological groups. Of these, 175 groups fitted a sparse lookup table, 30 selected its settings and 88 evaluated it. From each 256-nonce proposal pool, the chosen filter kept 224 candidates. Its cutoff allowed scoring after the first hash, before the first round of the second hash. The historical winning nonce tile was excluded. The initial audit evaluated 16,664,238 complete candidates across its comparisons.</p>
+<figure><table><caption><b>Table 3.</b> Gain for the same filter on the original replication pool, with the reported corrected grouped intervals. Random retention from the same pool used its first 224 candidates.</caption><thead><tr><th>Comparator</th><th>Gain, bits</th><th>Interval, bits</th></tr></thead><tbody>
+<tr><td>Same-pool retention, 224 candidates</td><td>+0.026036</td><td>[+0.005627, +0.063161]</td></tr>
+<tr><td>Random, matched SHA rounds (240)</td><td>−0.086964</td><td>[−0.131975, −0.029709]</td></tr>
+<tr><td>Random, rounds plus lookup charge (336)</td><td>−0.576459</td><td>[−0.627243, −0.509958]</td></tr>
+<tr><td>Strongest calibration-selected fixed scorer</td><td>+0.009199</td><td>[−0.014018, +0.030719]</td></tr>
+</tbody></table></figure>
+</section>
+<section class="leaf"><h2>4. Replication and the cost of selection</h2>
+<p>With the invariant first block cached, the cost model assigns 128 rounds to one complete SHA256d candidate. The filter spent 256 × 64 first-pass rounds and 224 × 64 second-pass rounds. That equals 240 complete hashes. The prespecified inference model charged 48 additional round equivalents per proposal for lookup and accumulation, giving a budget of 336 complete hashes. This second charge is a modeling choice. The round-only comparison was already negative.</p>
+<p>A follow-up froze the scorer, settings and the same 88 replication groups. It reproduced the +0.026036-bit result on the original pool and evaluated three new, mutually disjoint nonce pools per header. Gains were −0.012586, +0.010225 and −0.011708 bits. The combined estimate was <strong>−0.004690 bits [−0.018167, +0.005149]</strong>. This tests transfer to new candidates on the same headers. It gives no independent test on new headers.</p>
+<h3>How much gain does hindsight buy?</h3>
+<p>Another audit used six logical candidate routes, each with 4,096 candidates for each of 426 captured training jobs in 32 previous-block-hash groups. A retrospective oracle saw all six route outcomes for a job and chose the best. Each trial counted 10,469,376 route-candidate evaluations. A 20,000-draw independent-hash null preserved candidate overlap between routes. Bootstrap and null draws use different randomization schemes.</p>
+<figure><table><caption><b>Table 4.</b> Hindsight oracle gain over the ex-post best fixed route. The replica used one frozen candidate-generation seed on the same jobs.</caption><thead><tr><th>Trial</th><th>Oracle, bits</th><th>Null mean</th><th>Excess</th><th>Nominal upper-tail <i>p</i></th></tr></thead><tbody>
+<tr><td>Initial</td><td>2.6397</td><td>2.3974</td><td>+0.2423</td><td>0.0214</td></tr>
+<tr><td>One-shot replica</td><td>2.4848</td><td>2.3984</td><td>+0.0863</td><td>0.2335</td></tr></tbody></table></figure>
+<p>The registered replica required a positive excess and a nominal upper-tail probability at most 0.05. It missed the second criterion. Much of the initial oracle gain was expected simply from choosing after inspecting six outcomes. The route experiment used logical address orderings. It measured no physical ASIC speedup.</p>
+<h2>5. Scope and reproducibility</h2>
+<p>These selected experiments share a practical question but use different units, cohorts and gates. A pooled effect size across them would have no single interpretation. The companion verifier recomputes the screening denominators, full-digest maxima, comparison budgets and route totals from aggregate evidence. Historical bootstrap endpoints are retained at their reported precision. Recreating the fits or resampling the original jobs requires the private row-level inputs. These experiments supply evidence about the tested selection procedures under their stated budgets.</p>
+<h3>References</h3><ol class="references"><li><i>On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation.</i> Journal of Machine Learning Research 11, 2079–2107 (2010). <a href="https://dl.acm.org/doi/10.5555/1756006.1859921">ACM bibliographic record</a>.</li><li><i>Secure Hash Standard (SHS).</i> NIST FIPS PUB 180-4 (2015), §6.2. <a href="https://doi.org/10.6028/NIST.FIPS.180-4">DOI</a>.</li></ol>
+</section>
+</main></body>
+</html>

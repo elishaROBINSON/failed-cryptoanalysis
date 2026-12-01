@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Research archive">
+<title>Joint and marginal entropy across a finite SHA256d input family</title>
+<style>
+  :root { color: #191b1c; background: #fff; font: 11.3pt/1.38 "Liberation Serif", Georgia, serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 46rem; padding: 2.5rem 1.5rem; }
+  h1, h2, h3, p, table, ol { margin: 0; }
+  h1 { font-size: 2.05rem; line-height: 1.08; letter-spacing: -.02em; margin-bottom: .48rem; }
+  h2 { font-size: 1.38rem; line-height: 1.16; margin: 1.15rem 0 .38rem; }
+  h3 { font-size: 1.08rem; line-height: 1.22; margin: .8rem 0 .28rem; }
+  p + p { margin-top: .44rem; }
+  header { border-top: 2.5px solid #222; padding-top: .85rem; }
+  .byline { font-size: 1.13rem; }
+  .pub, .note, caption, .references { font-size: .91rem; }
+  .pub { margin-top: .12rem; }
+  .abstract { margin: 1.1rem 0 .5rem; }
+  .abstract h2 { font-size: 1.05rem; }
+  .leaf + .leaf { margin-top: 2rem; }
+  .eq { text-align: center; margin: .65rem 0; font-size: 1.07rem; }
+  sup, sub { font-size: .72em; line-height: 0; }
+  figure { margin: .75rem 0 .6rem; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; font-size: .97rem; }
+  caption { text-align: left; padding: 0 0 .32rem; line-height: 1.3; }
+  th, td { text-align: right; padding: .18rem .36rem; }
+  th:first-child, td:first-child, .label { text-align: left; }
+  th { border-top: 1.5px solid #222; border-bottom: 1px solid #777; vertical-align: bottom; font-weight: 600; }
+  tbody tr:last-child td { border-bottom: 1.5px solid #222; }
+  tr.group td { border-top: 1px solid #aaa; }
+  .note { margin: .4rem 0; }
+  code { font: .82em "Liberation Mono", monospace; }
+  a { color: #184663; text-underline-offset: .15em; }
+  .references { margin: .4rem 0 0; padding-left: 1.45rem; }
+  li { margin: .23rem 0; padding-left: .1rem; }
+  @page { size: A4; margin: 20mm 24mm 19mm;
+    @bottom-left { content: "Research archive  ·  Joint and marginal entropy"; font: 8.4pt "Liberation Serif", serif; color: #494c4e; }
+    @bottom-right { content: counter(page); font: 9pt "Liberation Serif", serif; }
+  }
+  @media print {
+    :root { font-size: 11.15pt; }
+    body { max-width: none; padding: 0; }
+    .leaf + .leaf { break-before: page; margin-top: 0; }
+    .leaf > h2:first-child { margin-top: 0; }
+    figure, .eq { break-inside: avoid; }
+    h2, h3, caption { break-after: avoid; }
+    a { color: inherit; text-decoration: none; }
+    .scroll { overflow: visible; }
+    p { orphans: 2; widows: 2; }
+  }
+</style>
+</head>
+<body><main>
+<section class="leaf"><header><h1>Joint and marginal entropy across a finite SHA256d input family</h1><p class="pub">Research report · 1 December 2026</p></header>
+<div class="abstract"><h2>Abstract</h2><p>How much does a nearly balanced 256-bit hash output tell us about the uncertainty a miner faces? We exhaustively enumerate a synthetic family of 4,096 Bitcoin-sized messages with 12 variable input bits. Double SHA-256 produces 4,096 distinct digests. Their joint entropy is exactly 12 bits, while the sum of their one-bit entropies is 255.957 bits. An affine control with nonlinear operations removed produces 256.000 summed marginal bits and a mean Hamming distance of 128, with the same 12 joint bits. A standard-library verifier reproduces both results. The example shows precisely which dependence a bitwise heatmap discards. A separate historical trace audit illustrates why the round at which a target-related feature becomes visible matters for its economic value.</p></div>
+<h2>1. Entropy on a specified source</h2>
+<p>Let <i>S</i> be uniform on 2<sup><i>k</i></sup> specified messages and <i>Y</i> their double-SHA-256 digest. The hash is deterministic, so <i>H</i>(<i>Y</i>) ≤ <i>k</i>. Equality holds when all images on that finite support are distinct. If <i>p</i><sub>j</sub> is the fraction of images with bit <i>j</i> set, the entropy of that single bit is <i>h</i><sub>2</sub>(<i>p</i><sub>j</sub>) = −<i>p</i><sub>j</sub> log<sub>2</sub> <i>p</i><sub>j</sub> − (1 − <i>p</i><sub>j</sub>) log<sub>2</sub>(1 − <i>p</i><sub>j</sub>). We use 0 log 0 = 0. Summing across all 256 positions gives a different statistic. Their difference is total correlation [1, 2].</p>
+<p class="eq"><i>C</i>(<i>Y</i>) = ∑<sub><i>j</i></sub> <i>h</i><sub>2</sub>(<i>p</i><sub>j</sub>) − <i>H</i>(<i>Y</i>).</p>
+<p>Each of 256 bits can vary across messages even when just 12 input bits determine the whole output. Recovering the joint law from component probabilities would require information about which bits vary together. This experiment quantifies that gap on explicitly enumerable supports.</p>
+<h2>2. Source construction and measurements</h2>
+<p>Start with 80 bytes of <code>0xaa</code>. For the primary family, interpret the final four bytes as a little-endian nonce. Preserve the high 20 bits and replace the low 12 by each integer from 0 to 4,095. This synthetic message format supplies a controlled source. It carries no live transactions or valid Bitcoin target. Nested four- and eight-bit versions use the same replacement rule. A zero-bit version checks the constant-input boundary.</p>
+<p>Three additional 12-bit controls vary the representation. One scatters the index across the nonce by an odd affine permutation modulo 2<sup>32</sup>. Another replaces the top 12 bits of the first two message bytes. The third expands the index with domain-separated SHAKE256 into an 80-byte codeword and checks uniqueness. For each source we count complete input and output values, calculate one-bit frequencies, and measure each digest’s Hamming distance from the digest of member zero, including that member itself. The exact encodings are in the accompanying verifier.</p>
+</section>
+<section class="leaf"><h2>3. Exact endpoint census</h2>
+<figure><table><caption><b>Table 1.</b> Entropy in bits. The census covers every member of each stated source. Rows overlap across some configurations and supply no independent population estimates.</caption><thead><tr><th>Source</th><th>Size</th><th>Input marginal sum</th><th>Output joint</th><th>Output marginal sum</th><th>Mean distance</th></tr></thead><tbody>
+<tr><td>Constant</td><td>1</td><td>0.000</td><td>0</td><td>0.000</td><td>0.000</td></tr>
+<tr><td>Low nonce bits</td><td>16</td><td>4.000</td><td>4</td><td>242.796</td><td>120.000</td></tr>
+<tr><td>Low nonce bits</td><td>256</td><td>8.000</td><td>8</td><td>255.228</td><td>127.184</td></tr>
+<tr><td>Low nonce bits</td><td>4,096</td><td>12.000</td><td>12</td><td>255.957</td><td>127.908</td></tr>
+<tr><td>Scattered nonce</td><td>4,096</td><td>32.000</td><td>12</td><td>255.954</td><td>128.042</td></tr>
+<tr><td>Early prefix</td><td>4,096</td><td>12.000</td><td>12</td><td>255.946</td><td>127.906</td></tr>
+<tr><td>SHAKE codebook</td><td>4,096</td><td>639.888</td><td>12</td><td>255.952</td><td>128.213</td></tr></tbody></table></figure>
+<p>Every source had as many distinct final digests as input messages. In the primary family the first SHA-256 digest already had 12 joint bits and 255.959 summed marginal bits. The second digest retained 12 joint bits, with total correlation <strong>243.957 bits</strong>. On this support, evenly spread bit frequencies coexist with a small, exactly known set of possible outputs.</p>
+<h3>A matched random-function reference</h3>
+<p>For <i>N</i> distinct inputs mapped independently to uniformly random 256-bit strings, the number of ones at a given position follows Binomial(<i>N</i>, ½). The expected marginal sum on that finite image is 256 × E[<i>h</i><sub>2</sub>(<i>K</i>/<i>N</i>)]. Summing the binomial weights gives 244.061, 255.277 and 255.955 bits for <i>N</i> = 16, 256 and 4,096. The observed approach to 256 is consistent in scale with the reference. No random simulations or population entropy estimates enter the exact SHA census.</p>
+<h3>A deliberately affine counterexample</h3>
+<p>The original ablation replaced modular additions in the schedule, rounds and feed-forward with XOR, and set the choose and majority terms to zero. Rotations, shifts, fixed words and message padding remained. Every output bit of this altered circuit is an affine function of the 12 source bits. The census found 4,096 distinct outputs, all 256 coordinate entropies equal to one, and a mean distance from member zero of exactly 128. Its maximum algebraic degree is one.</p>
+<p>The public check independently propagates the 12 single-bit differences through the two variable compression blocks. Constants cancel in differences. XOR of those columns reconstructs every output difference, which suffices for joint entropy, coordinate entropy and distance to the reference. This control meets the two diffusion measurements exactly using elementary linear dependence. Neither measurement alone quantifies the computational difficulty of inversion or target search.</p>
+</section>
+<section class="leaf"><h2>4. When a target-related internal feature appears</h2>
+<p>A separate retrospective experiment examined 100 historical winning nonces, one verified failing nonce on each identical 76-byte prefix, and 100 random 80-byte strings as a format control. The winning set was selected from an already open training cohort. Full hashes were verified, then 17 prespecified methods examined internal state or round-update features across 128 nonce-dependent rounds. Five-fold cross-fitting kept paired states together. A maximum-statistic threshold from 512 within-pair label swaps accounted for scanning the 2,176 target tests. The random-string comparison was a separate family.</p>
+<p>The 1.90× speed goal set the early boundary at 67 completed rounds, since 128/1.90 ≈ 67.4. These rounds contained 1,139 tests. Twenty-two crossed their pointwise threshold and zero crossed the family-wise threshold. The largest early paired accuracy was 0.680, against a family-wise threshold of 0.750. Rounds 68–124 also had zero family-wise crossings. Thirty-six tests crossed at second-hash rounds 61–64. These tests included the updated state words <i>a</i> and <i>e</i>. A retrospective classifier using internal states already incurs their computation cost.</p>
+<p>The timing has a direct explanation in the SHA-256 update [3]. Register shifts carry the value of <i>e</i> after round 61 into <i>h</i> after round 64. With a fixed second-pass initial value, the last output word is <i>H</i><sub>7</sub> = IV<sub>7</sub> + <i>e</i><sub>61</sub> modulo 2<sup>32</sup>. The historical winners all had a zero final word, and their matched failing nonces did not. After a cached first block, 64 + 61 = 125 of the 128 nonce-dependent rounds have been used. Even free rejection at that point has a round-count speed ceiling of 128/125 = 1.024×. This calculation assumes equal round costs and omits the test and hardware overhead.</p>
+<h2>5. Interpretation and availability</h2>
+<p>The finite experiment gives a constructive counterexample to using one-bit balance or mean distance as a certificate of nonlinear complexity. The mainnet comparison measures when a separately defined historical target distinction became visible to a fixed family of tests. It provides no prospective ranking of unsearched nonces. Other input families, other statistics and other circuit cost models could behave differently.</p>
+<p>The release contains a standard-library verifier, the archived endpoint aggregates and a summary of the historical tests. It regenerates all seven synthetic sources in memory, recomputes first- and second-hash endpoint measurements, and checks the affine difference census. The per-job historical traces and permutation draws are unavailable in this release. AI-assisted methods review examined the construction, the distinction between source and population entropy, and the cost boundary.</p>
+<h3>References</h3><ol class="references">
+<li><i>A Mathematical Theory of Communication.</i> Bell System Technical Journal 27, 379–423 (1948). <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">DOI</a>.</li>
+<li><i>Information Theoretical Analysis of Multivariate Correlation.</i> IBM Journal of Research and Development 4, 66–82 (1960). <a href="https://doi.org/10.1147/rd.41.0066">DOI</a>.</li>
+<li><i>Secure Hash Standard (SHS).</i> NIST FIPS PUB 180-4 (2015), §6.2. <a href="https://doi.org/10.6028/NIST.FIPS.180-4">DOI</a>.</li></ol></section>
+</main></body>
+</html>

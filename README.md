@@ -1,39 +1,35 @@
-# Testing a learned Bitcoin template ranker at fixed difficulty
+# What learned rankings recovered in Bitcoin proof of work
 
-**Robin Elisha Robinson** · 1 December 2026 · Research report v1.0.0
+Four technical reports examine whether information available before a complete double SHA-256 evaluation helps choose Bitcoin headers or nonces. The experiments produced measurable signals in training, in individual output bits, and late in the hash computation. None demonstrated an increase in network-target hits per unit of work. The most informative results identify exactly what a particular score, representation or budget could recover.
 
-Fuzzy-A1 tried to choose Bitcoin block-header templates before a miner searched their nonces. At the same network difficulty, the frozen model ranked the witnessed winner above its matched sibling in **472 of 512 training pairs (92.19%)** and **125 of 240 new pairs (52.08%)**. Even the best cutoff on the new pairs found only 12 of 240 winners while accepting at most 12 sibling controls. [Read the paper (PDF)](paper/paper.pdf) · [Editable manuscript (HTML)](paper/paper.html)
+| Study | Main result | Paper |
+| --- | --- | --- |
+| [Fuzzy-A1 at fixed difficulty](studies/fuzzy-a1/) | The frozen model ranked the witnessed winner first in 472/512 training pairs and 125/240 new pairs at the same difficulty. Its best cutoff within the 5% control budget recovered 12/240 winners. | [PDF](paper/paper.pdf) |
+| [Selection and work accounting](studies/ranking-and-work/) | The strongest of 100 graded screens found 35 hits against 18. The same model configuration tied 54–54 across three confirmation seeds on the same validation templates. A separate partial-hash filter lost its apparent gain when work was matched. | [PDF](studies/ranking-and-work/paper.pdf) |
+| [Joint and marginal entropy](studies/finite-source-entropy/) | Enumerating 4,096 inputs gave exactly 12 joint bits and 255.957 summed one-bit entropies after SHA256d. An affine control achieved 256 summed bits and a mean Hamming distance of 128. Both experiments can be regenerated. | [PDF](studies/finite-source-entropy/paper.pdf) |
+| [Limits of eight frozen decisions](studies/frozen-votes/) | At a 5% control budget, every deterministic rule using only the eight recorded flags could recover at most 42.50% and 40.23% of winners on two historical groups. The target was more than 60%. | [PDF](studies/frozen-votes/paper.pdf) |
 
-| Sequential model | Matched wins | Pooled AUC | Witnessed winners and controls called |
-| --- | ---: | ---: | --- |
-| Training subset at matched difficulty | 472 / 512 | 0.926785 | Training reference |
-| New parents at the same difficulty | 125 / 240 | 0.51321 | 12 winners, 12 controls at the best retrospective cutoff within budget |
-| Separate development cohort | 134 / 256 | 0.49355 | 9 winners, 12 controls at the cutoff fixed on earlier data |
+Four shorter results cover one-bit nonce differences, a solver on small nonce ranges, a scheduling replay and a partial-circuit proof. Each entry states which larger question its measurements leave open. [Additional experiment notes](studies/review-notes/)
 
-The project required more than 60% winner recall at a control call rate of at most 5%. The published rankings rule this out for every higher-score cutoff on both unseen cohorts. To recover enough winners, a lower cutoff would have to accept **at least 39/240 (16.25%)** and **49/256 (19.14%)** controls, respectively. These are lower bounds. The controls are reconstructed siblings whose full nonce ranges have unknown outcomes. [Grade records and evidence guide](evidence/README.md)
+## What the experiments measured
 
-The paper also examines two reasons an apparent shortcut can fail. Under uniform weights, the exact early-register calculation gives identical mass to every template. In a separate SHA round experiment, feeding clipped bit probabilities back into the circuit drove mixed-bit accuracy from 99.95% at four rounds to 49.44% at eight. The two experiments address different models. [Methods, results and limitations](paper/paper.pdf)
+A pool share, a lower best digest and a historical network-target hit have different meanings. In the live Fuzzy-A1 pilot, a miner returned **276 distinct accepted pool shares and zero Bitcoin blocks**. Hash exposure per score group was unavailable. The historical studies compare witnessed winning templates with presumed controls whose complete nonce ranges have unknown outcomes. The frozen-vote study documents how the controls were built for each comparison. [Pilot evidence](evidence/observations.json) · [Control constructions](studies/frozen-votes/)
 
-A one-miner pilot reached 396.17 ASIC job dispatches per second in its final two-minute window. Its receipt log contains 276 distinct accepted pool shares and zero network-target hits. Unequal work allocation and missing per-group hash counts prevent estimating a mining advantage. [Pilot measurements](evidence/observations.json)
+## Verify the results
 
-## Reproduce the reported arithmetic
-
-Run the following command from the repository root using Python 3.8 or newer. It uses the standard library and reads only the five included JSON records.
+From the repository root, run the following with Python 3.10 or newer. The command uses the standard library, checks the evidence manifests and runs entirely offline.
 
 ```sh
-python3 scripts/verify.py
+python3 scripts/verify_all.py
 ```
 
-The verifier checks the SHA-256 manifests, recomputes the cutoff bounds, exercises the uniform-mass result, and prints the reported ranks, rollout and pilot measurements. The release supports aggregate verification. Recomputing the historical predictions or the bootstrap from individual parents requires the underlying data and scores. [Evidence and provenance](evidence/README.md)
+The finite-source study regenerates its synthetic inputs in memory and hashes them. The other checks derive counts, bounds and work budgets from the included aggregates. Training data, individual predictions, historical traces and operational logs are outside this release. The original paper, evidence directory and single-paper command retain their original paths. [First paper’s verification guide](evidence/README.md)
 
-To regenerate the PDF from the self-contained HTML, use Chromium and qpdf 11 or newer. The build uses local fonts and a temporary browser profile. Set `CHROMIUM` to an executable path if necessary. Rendering can vary with the browser and installed fonts.
+Each study links to its editable HTML and its citation record. To rebuild a PDF, use local Chromium and qpdf 11 or newer. For example, the second command below builds the entropy paper. Browser and font versions can affect rendering.
 
 ```sh
 python3 scripts/build_paper.py
+python3 scripts/build_paper.py studies/finite-source-entropy
 ```
 
-## Authorship and citation
-
-Robin Elisha Robinson directed the project. Correspondence is welcome at elisha.rob@gmail.com. OpenAI Codex assisted with analysis, writing and verification. Thread 4 assisted with methods review. The report documents their contributions in section 8.
-
-Robinson, R. E. (2026). *Testing a learned Bitcoin template ranker at fixed difficulty* (Version 1.0.0). Research report. [Machine-readable citation](CITATION.cff)
+These are research reports. AI tools assisted with preparation and methods review. Each study states the limits of reproducibility. The citation files credit the reports collectively as *Research archive*. [Collection citation](CITATION.cff)

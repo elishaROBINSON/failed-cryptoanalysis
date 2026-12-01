@@ -1,0 +1,88 @@
+{
+  "selected_per_screen": 5263,
+  "attempted_screens": 101,
+  "graded_screens": 100,
+  "archived_mean_using_attempt_count": 18.9505,
+  "screen_seconds": 300,
+  "model_hit_histogram": {
+    "7": 1,
+    "11": 1,
+    "13": 6,
+    "14": 8,
+    "15": 7,
+    "16": 8,
+    "17": 8,
+    "18": 12,
+    "19": 8,
+    "20": 6,
+    "21": 6,
+    "22": 5,
+    "23": 6,
+    "24": 4,
+    "25": 2,
+    "26": 5,
+    "27": 4,
+    "28": 2,
+    "35": 1
+  },
+  "fixed_random_hits": 18,
+  "expected_random_hits_given_validation": 19.370899470899424,
+  "winning_screen_ci": [
+    1.1153846153846154,
+    3.5562499999999964
+  ],
+  "combined_confirmation": [
+    {
+      "label": "aux15",
+      "combined_model_b8_hits": 54,
+      "combined_random_b8_hits": 54,
+      "combined_template_bootstrap_ci95": [
+        0.5976891762452108,
+        1.9006481481481445
+      ],
+      "qualifies": false
+    },
+    {
+      "label": "untied",
+      "combined_model_b8_hits": 52,
+      "combined_random_b8_hits": 54,
+      "combined_template_bootstrap_ci95": [
+        0.5866666666666667,
+        1.757803030303029
+      ],
+      "qualifies": false
+    },
+    {
+      "label": "rope1000",
+      "combined_model_b8_hits": 63,
+      "combined_random_b8_hits": 54,
+      "combined_template_bootstrap_ci95": [
+        0.7555072463768115,
+        2.0303030303030303
+      ],
+      "qualifies": false
+    },
+    {
+      "label": "baseline",
+      "combined_model_b8_hits": 66,
+      "combined_random_b8_hits": 54,
+      "combined_template_bootstrap_ci95": [
+        0.8,
+        2.151893939393937
+      ],
+      "qualifies": false
+    }
+  ],
+  "training_seeds_per_confirmation": 3,
+  "seconds_per_confirmation": 1800,
+  "qualifying_configurations": 0,
+  "source_sha256": {
+    "screen_ledger": "d271c8958e47565d8acf48fb72d5546fca2401e3a6155207797ad1bb0f0bdb7b",
+    "screen_audit": "1efe9ae957b9a240b75417cb79e1b4a8a79c04fbf295a6ddfbc0f466e6851586",
+    "confirmation_summary": "6880f8c6b4a9f2f5538046d5416d673ca93ae0ba9bcd63a3925120f6904df248",
+    "validation_manifest": "494261a52bf5eb7ea2fed87378d17cd73e4a0dbbcf321f04bd5bbc4eb6e36802"
+  },
+  "validation_templates": 277,
+  "validation_candidates": 52428,
+  "selected_configuration": "aux15"
+}

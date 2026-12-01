@@ -1,0 +1,43 @@
+{
+  "parents": 128,
+  "arms": {
+    "cross_position": {
+      "witnessed_calls": 4,
+      "presumed_control_calls": 1,
+      "pair_wins_ties_losses": [
+        68,
+        0,
+        60
+      ]
+    },
+    "position_local": {
+      "witnessed_calls": 5,
+      "presumed_control_calls": 2,
+      "pair_wins_ties_losses": [
+        67,
+        0,
+        61
+      ]
+    }
+  },
+  "discordances": {
+    "presumed_control": {
+      "both": 1,
+      "cross_position_minus_position_local": -1,
+      "cross_position_only": 0,
+      "neither": 126,
+      "position_local_only": 1
+    },
+    "witnessed": {
+      "both": 4,
+      "cross_position_minus_position_local": -1,
+      "cross_position_only": 0,
+      "neither": 123,
+      "position_local_only": 1
+    }
+  },
+  "source_grade_sha256": "b0de214b02b47d01b141d71adec35a327935567734beebdd5dd3ee53c0e7719c",
+  "compact_target": "1701e5ac",
+  "control_construction": "coinbase-reconstructed sibling",
+  "cohort_role": "reused internal diagnostic"
+}

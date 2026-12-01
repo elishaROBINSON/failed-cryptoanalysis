@@ -1,0 +1,21 @@
+{
+  "historical_winners": 100,
+  "verified_same_prefix_nonce_failures": 100,
+  "random_strings": 100,
+  "folds": 5,
+  "within_pair_permutations": 512,
+  "tested_methods": 17,
+  "tested_nonce_dependent_rounds": 128,
+  "economically_early_rounds": 67,
+  "economic_goal_factor": 1.9,
+  "early_pointwise_crossings": 22,
+  "early_familywise_crossings": 0,
+  "late_familywise_crossings": 36,
+  "first_crossing_second_sha_round": 61,
+  "selected_early_paired_accuracy": 0.68,
+  "selected_early_pointwise_upper": 0.63,
+  "max_stat_threshold": 0.75,
+  "selected_early_familywise_p": 0.9727,
+  "source_report_sha256": "c6d223253769f6e7d40b60567472fceb676a33f08190eb2ccfc78632e1f16e58",
+  "familywise_crossings_rounds_68_through_124": 0
+}

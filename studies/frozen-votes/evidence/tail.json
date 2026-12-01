@@ -1,0 +1,36 @@
+{
+  "parents": 256,
+  "baseline": {
+    "witnessed_calls": 4,
+    "presumed_control_calls": 12,
+    "pair_wins_ties_losses": [
+      126,
+      0,
+      130
+    ],
+    "pooled_auc": 0.48236083984375,
+    "best_strict_cutoff_at_cap": {
+      "presumed_control_calls": 12,
+      "witnessed_calls": 4
+    }
+  },
+  "modified": {
+    "witnessed_calls": 9,
+    "presumed_control_calls": 10,
+    "pair_wins_ties_losses": [
+      131,
+      0,
+      125
+    ],
+    "pooled_auc": 0.4994659423828125,
+    "best_strict_cutoff_at_cap": {
+      "presumed_control_calls": 12,
+      "witnessed_calls": 9
+    }
+  },
+  "source_grade_sha256": "2cb419e8ffed58fabf767bd54151ec14f33650b31d5e9606937383dfe3d74580",
+  "compact_target": "1701e5ac",
+  "control_construction": "coinbase-reconstructed sibling",
+  "cohort_role": "reused internal diagnostic",
+  "parameters": 284
+}

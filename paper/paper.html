@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Testing a learned Bitcoin template ranker at fixed difficulty</title>
-<meta name="author" content="Robin Elisha Robinson">
+<meta name="author" content="Research archive">
 <meta name="description" content="A matched-parent negative result for Fuzzy-A1 on Bitcoin mainnet templates, with exact cutoff bounds and a live dispatch pilot.">
 <style>
   :root { color: #191b1c; background: #fff; font: 11.3pt/1.38 "Liberation Serif", Georgia, serif; }
@@ -39,7 +39,7 @@
   .references { margin: .4rem 0 0; padding-left: 1.45rem; }
   li { margin: .23rem 0; padding-left: .1rem; }
   @page { size: A4; margin: 20mm 24mm 19mm;
-    @bottom-left { content: "Robinson  ·  Testing a learned Bitcoin template ranker"; font: 8.4pt "Liberation Serif", serif; color: #494c4e; }
+    @bottom-left { content: "Research archive  ·  Testing a learned Bitcoin template ranker"; font: 8.4pt "Liberation Serif", serif; color: #494c4e; }
     @bottom-right { content: counter(page); font: 9pt "Liberation Serif", serif; }
   }
   @media print {
@@ -60,8 +60,7 @@
 <section class="leaf" aria-labelledby="title">
 <header>
   <h1 id="title">Testing a learned Bitcoin template ranker at fixed difficulty</h1>
-  <p class="byline">Robin Elisha Robinson</p>
-  <p class="pub">Research report · 1 December 2026 · Version 1.0.0<br><a href="mailto:elisha.rob@gmail.com">elisha.rob@gmail.com</a></p>
+  <p class="pub">Research report · 1 December 2026 · Anonymized edition</p>
 </header>
 <div class="abstract">
   <h2>Abstract</h2>
@@ -72,7 +71,7 @@
 <p>A template ranker would be useful if, before any nonce search, its score selected a subset with more such winners per unit of work. The historical benchmark asked for more than 60% of witnessed winners at a call rate of at most 5% on matched controls. The live miner provided a separate check that high-scoring work could reach real hardware. Its share receipts measure an easier pool target [3].</p>
 <h3>Null model and related work</h3>
 <p>In a random-oracle model, each distinct, previously unqueried header has probability <i>p</i> = (<i>T</i> + 1)/2<sup>256</sup> of meeting an inclusive target. A search of <i>q</i> distinct headers has hit probability 1 − (1 − <i>p</i>)<sup><i>q</i></sup>. Equal budgets at equal targets therefore give the same odds under that model. Bitcoin security analyses use random-oracle abstractions [4]. Whether a proposed shortcut transfers on the concrete SHA256d function is an empirical question.</p>
-<p>Baniata and Kertesz evaluated a learned starting nonce using its numerical distance from the recorded winning nonce [5, §IV]. Our endpoint concerns which prefix to allocate work to before searching any nonce. The outcomes and units of comparison differ.</p>
+<p>A prior study [5] evaluated a learned starting nonce using its numerical distance from the recorded winning nonce (§IV). Our endpoint concerns which prefix to allocate work to before searching any nonce. The outcomes and units of comparison differ.</p>
 <p>A related shortcut looks for zeros in the final digest words H7 and H6, the high 64 bits in Bitcoin comparison order after byte conversion. At both study targets these words must be zero. Even given those zeros, the remaining 192 bits must still meet the target. For uniformly random digests at <code>0x1701e5ac</code>, only about one in 34,544 such digests qualifies. A method that produces more true two-word hits at equal work could help if this conditional success rate holds. Accuracy on an early proxy leaves both quantities to be verified.</p>
 </section>
 
@@ -144,16 +143,16 @@
 <p>For this model the practical failure appears before live deployment. A strong in-sample ranking vanished on new parents while the difficulty, checkpoint and scoring code were held fixed. The exact cutoff bounds rule out a calibration-only explanation for missing the specified operating point on these two score tables. The data leave open memorization, training-specific covariates and differences in how mined and reconstructed templates were generated. This study does not distinguish those explanations.</p>
 <p>Historical winners are selected precisely because someone found a valid nonce. The paired benchmark deliberately contains equal numbers of winners and controls. Its measured recall describes recovery of those witnessed winners. The study cannot infer the positive predictive value among naturally occurring mining jobs, the true prevalence of winning templates, or a small advantage on all future parents. Only two target settings enter the transfer comparison. The one-device pilot used successive scheduling configurations with changing jobs, no randomized unranked arm and no per-arm hash budget.</p>
 <p>The distinction suggests a test for a future claim. Freeze the score and decision rule before outcome access, enroll fresh parents at a matched target, and report both paired ordering and winner recall at the proposed control budget. A mining-efficiency claim additionally needs randomized equal-hash or equal-energy exposure, including scoring cost, and an explicit hit target. A pool share can validate the delivery and return path. A harder claim requires evidence at its stated target.</p>
-<h2>8. Data, code and contributions</h2>
-<p>The accompanying repository contains the original aggregate training and grading receipts, a circuit-verification summary, curated rollout and hardware measurements, checksums and a standard-library Python verifier. The verifier reproduces the arithmetic, the threshold bounds and the uniform-overlap check. Row-level scores, raw datasets and the circuit witness chain are outside this release. Repeating the fits, recomputing AUC and bootstrap intervals from individual pairs, or reconstructing the circuit proof requires additional inputs. The report and editable source are archived together in Git. <a href="https://github.com/elishaROBINSON/failed-cryptoanalysis">github.com/elishaROBINSON/failed-cryptoanalysis</a></p>
-<p>Robin Elisha Robinson directed the investigation and contributed the mining setup. OpenAI Codex assisted with analysis, manuscript preparation and artifact verification. Thread 4, an AI research assistant, reviewed the threshold argument and identified the numerical perturbation in the soft-round diagnostic. This technical report has not undergone journal or conference peer review.</p>
+<h2>8. Data and code availability</h2>
+<p>The accompanying repository contains the original aggregate training and grading receipts, a circuit-verification summary, curated rollout and hardware measurements, checksums and a standard-library Python verifier. The verifier reproduces the arithmetic, the threshold bounds and the uniform-overlap check. Row-level scores, raw datasets and the circuit witness chain are outside this release. Repeating the fits, recomputing AUC and bootstrap intervals from individual pairs, or reconstructing the circuit proof requires additional inputs. The report and editable source are archived together in Git.</p>
+<p>AI tools assisted with manuscript preparation and checked the threshold argument and numerical perturbation in the soft-round diagnostic. This is a technical report without external peer review.</p>
 <h2>References</h2>
 <ol class="references">
-<li>S. Nakamoto. <i>Bitcoin: A Peer-to-Peer Electronic Cash System.</i> 2008, §4. <a href="https://bitcoin.org/bitcoin.pdf">bitcoin.org/bitcoin.pdf</a></li>
+<li><i>Bitcoin: A Peer-to-Peer Electronic Cash System.</i> 2008, §4. <a href="https://bitcoin.org/bitcoin.pdf">bitcoin.org/bitcoin.pdf</a></li>
 <li>National Institute of Standards and Technology. <i>Secure Hash Standard (SHS).</i> FIPS PUB 180-4, 2015, §6.2. <a href="https://doi.org/10.6028/NIST.FIPS.180-4">doi:10.6028/NIST.FIPS.180-4</a></li>
 <li>Bitcoin Developer Guide. <i>Mining.</i> Sections on solo and pool mining. Accessed 1 December 2026. <a href="https://developer.bitcoin.org/devguide/mining.html">developer.bitcoin.org/devguide/mining.html</a></li>
-<li>J. Garay, A. Kiayias and N. Leonardos. The Bitcoin Backbone Protocol: Analysis and Applications. <i>EUROCRYPT 2015</i>, LNCS 9057, pp. 281–310. <a href="https://doi.org/10.1007/978-3-662-46803-6_10">doi:10.1007/978-3-662-46803-6_10</a></li>
-<li>H. Baniata and A. Kertesz. Approaches to Overpower Proof-of-Work Blockchains Despite Minority. <i>IEEE Access</i> 11, 2023, §IV. <a href="https://doi.org/10.1109/ACCESS.2023.3234322">doi:10.1109/ACCESS.2023.3234322</a></li>
+<li>The Bitcoin Backbone Protocol: Analysis and Applications. <i>EUROCRYPT 2015</i>, LNCS 9057, pp. 281–310. <a href="https://doi.org/10.1007/978-3-662-46803-6_10">doi:10.1007/978-3-662-46803-6_10</a></li>
+<li>Approaches to Overpower Proof-of-Work Blockchains Despite Minority. <i>IEEE Access</i> 11, 2023, §IV. <a href="https://doi.org/10.1109/ACCESS.2023.3234322">doi:10.1109/ACCESS.2023.3234322</a></li>
 </ol>
 </section>
 </main>

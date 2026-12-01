@@ -1,0 +1,11 @@
+{
+  "source_bits": 12,
+  "samples": 4096,
+  "unique_outputs": 4096,
+  "joint_entropy": 12,
+  "sum_bit_entropy": 256,
+  "mean_distance": 128,
+  "max_anf_degree": 1,
+  "mean_anf_terms_per_output_bit_rounded": 6.49,
+  "source_report_sha256": "ed902fd121f53e182cd040f90aa0fd9a7355279a3da792e090410c6e83d93bd3"
+}

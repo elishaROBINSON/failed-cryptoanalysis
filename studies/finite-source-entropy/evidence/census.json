@@ -1,0 +1,131 @@
+{
+  "historical_summary_sha256": "663d82e741027d6b162d58781ac7c4214419fda406d34dac2399af9d4362a33b",
+  "source_definitions_sha256": "dfd119fbf78e1475afd8168bb0fd99124ae6c89815b4177158ea57844aadfb28",
+  "ensembles": [
+    {
+      "mode": "nonce_low",
+      "bits": 0,
+      "samples": 1,
+      "input": {
+        "joint_entropy_bits": 0.0,
+        "sum_marginal_entropy_bits": 0.0,
+        "unique_states": 1,
+        "mean_hamming_from_reference": 0.0
+      },
+      "output": {
+        "joint_entropy_bits": 0.0,
+        "sum_marginal_entropy_bits": 0.0,
+        "unique_states": 1,
+        "mean_hamming_from_reference": 0.0
+      }
+    },
+    {
+      "mode": "nonce_low",
+      "bits": 4,
+      "samples": 16,
+      "input": {
+        "joint_entropy_bits": 4.0,
+        "sum_marginal_entropy_bits": 4.0,
+        "unique_states": 16,
+        "mean_hamming_from_reference": 2.0
+      },
+      "output": {
+        "joint_entropy_bits": 4.0,
+        "sum_marginal_entropy_bits": 242.79553153941444,
+        "unique_states": 16,
+        "mean_hamming_from_reference": 120.0
+      }
+    },
+    {
+      "mode": "nonce_low",
+      "bits": 8,
+      "samples": 256,
+      "input": {
+        "joint_entropy_bits": 8.0,
+        "sum_marginal_entropy_bits": 8.0,
+        "unique_states": 256,
+        "mean_hamming_from_reference": 4.0
+      },
+      "output": {
+        "joint_entropy_bits": 8.0,
+        "sum_marginal_entropy_bits": 255.22762786826758,
+        "unique_states": 256,
+        "mean_hamming_from_reference": 127.18359375
+      }
+    },
+    {
+      "mode": "nonce_low",
+      "bits": 12,
+      "samples": 4096,
+      "input": {
+        "joint_entropy_bits": 12.0,
+        "sum_marginal_entropy_bits": 12.0,
+        "unique_states": 4096,
+        "mean_hamming_from_reference": 6.0
+      },
+      "output": {
+        "joint_entropy_bits": 12.0,
+        "sum_marginal_entropy_bits": 255.95723774948925,
+        "unique_states": 4096,
+        "mean_hamming_from_reference": 127.90771484375
+      }
+    },
+    {
+      "mode": "nonce_scattered",
+      "bits": 12,
+      "samples": 4096,
+      "input": {
+        "joint_entropy_bits": 12.0,
+        "sum_marginal_entropy_bits": 31.999975750418365,
+        "unique_states": 4096,
+        "mean_hamming_from_reference": 15.999755859375
+      },
+      "output": {
+        "joint_entropy_bits": 12.0,
+        "sum_marginal_entropy_bits": 255.9539335508153,
+        "unique_states": 4096,
+        "mean_hamming_from_reference": 128.041748046875
+      }
+    },
+    {
+      "mode": "prefix_low",
+      "bits": 12,
+      "samples": 4096,
+      "input": {
+        "joint_entropy_bits": 12.0,
+        "sum_marginal_entropy_bits": 12.0,
+        "unique_states": 4096,
+        "mean_hamming_from_reference": 6.0
+      },
+      "output": {
+        "joint_entropy_bits": 12.0,
+        "sum_marginal_entropy_bits": 255.9456604818438,
+        "unique_states": 4096,
+        "mean_hamming_from_reference": 127.90625
+      }
+    },
+    {
+      "mode": "random_codebook",
+      "bits": 12,
+      "samples": 4096,
+      "input": {
+        "joint_entropy_bits": 12.0,
+        "sum_marginal_entropy_bits": 639.888022272498,
+        "unique_states": 4096,
+        "mean_hamming_from_reference": 320.13037109375
+      },
+      "output": {
+        "joint_entropy_bits": 12.0,
+        "sum_marginal_entropy_bits": 255.95202464157285,
+        "unique_states": 4096,
+        "mean_hamming_from_reference": 128.21337890625
+      }
+    }
+  ],
+  "primary_first_sha": {
+    "joint_entropy_bits": 12.0,
+    "sum_marginal_entropy_bits": 255.95858950856174,
+    "unique_states": 4096,
+    "mean_hamming_from_reference": 127.802978515625
+  }
+}

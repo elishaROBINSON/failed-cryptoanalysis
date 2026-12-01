@@ -1,0 +1,46 @@
+{
+  "one_bit_differences": {
+    "full_digest_evaluations": 2215026,
+    "input_bits": 32,
+    "output_bits": 256,
+    "locked_cells": 8,
+    "replication_groups": 88,
+    "disjoint_candidate_domains": 3,
+    "combined_signed_deviation_and_interval": [0.000090, -0.002210, 0.002346],
+    "largest_full_grid_absolute_deviation": 0.010196,
+    "simultaneous_threshold": 0.013684,
+    "source_report_sha256": "2725b788eeca58aa60abc3d682a45df739fc8eab3e01945a8ec21183b2c22173"
+  },
+  "nonce_box_solver": {
+    "boxes": 3,
+    "free_bits_per_box": 8,
+    "candidates_per_box": 256,
+    "solver_timeouts": 3,
+    "solver_seconds_total": 30.151266,
+    "normalized_enumeration_seconds_total_rounded": 0.001140,
+    "reported_relative_cost": 26437.56,
+    "enumerated_target_hits": 0,
+    "positive_sentinel_passed": true,
+    "source_report_sha256": "e7d70c1c55236743a4416465a95c19b5aa82941dcbaf5373739ff85d8f52c208"
+  },
+  "duration_replay": {
+    "uncensored_intervals": 394,
+    "previous_block_groups": 31,
+    "assumed_command_boundary_us": 1199,
+    "duration_choices_ms": [500, 1000, 4000],
+    "fixed_500ms_useful_fraction": 0.987039,
+    "future_arrival_oracle_useful_fraction": 0.988290,
+    "oracle_minus_continuous_fraction": -0.011710,
+    "source_report_sha256": "852d0e2e5bf342dc6a0504b806ac96fcac8005bbdfa23cd35606dca28f177793"
+  },
+  "partial_circuit": {
+    "old_pin_assignments": 384,
+    "after_joint_single_gate_relaxation": 256,
+    "late_pairs_covered": 513591,
+    "late_pairs_remove_additional_assignments": false,
+    "all_eight_interface_values_remain": true,
+    "production_count_interval": [0, 4294650816],
+    "scored_or_ranked_templates": 0,
+    "source_verification_sha256": "20ff27c8775b1a916ff334142a2b4548b63f42100fc78ec6acf40216dd0a4d26"
+  }
+}

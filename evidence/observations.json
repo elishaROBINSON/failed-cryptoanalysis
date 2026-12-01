@@ -116,8 +116,7 @@
         "job_changes": 4,
         "sampled_one_minute_hashrate_sd_gh_s": 53.46
       }
-    ],
-    "timing_source_sha256": "b4ce18e4e0fe60b5fc855ec0347de29bc48e124f4be38d7a4143887090954eaf"
+    ]
   },
   "pool_observation": {
     "receipt_records": 560,
@@ -128,14 +127,11 @@
     "network_hits_in_receipts": 0,
     "recorded_network_hits": 0,
     "gateway_counts": {
-      "since": "2026-11-30T19:47:07.019568+00:00",
-      "updated_at": "2026-11-30T22:03:52.779682+00:00",
       "cutoff": 1.5290118151565444,
       "scored": 49833344,
       "passed": 2166935,
       "sent": 3258000,
       "sent_passed": 2052273
-    },
-    "receipt_source_sha256": "43e8aba4200454178a54e8b64b1092dec77f68133c8db3d4db6ea68c5b12a910"
+    }
   }
 }

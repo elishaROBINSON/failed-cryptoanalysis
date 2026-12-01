@@ -1,21 +1,39 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying research report."
-title: "Testing a learned Bitcoin template ranker at fixed difficulty"
+message: Please use the following citation when referring to this research.
+title: What learned rankings recovered in Bitcoin proof of work
 authors:
-  - family-names: "Robinson"
-    given-names: "Robin Elisha"
-    email: "elisha.rob@gmail.com"
-version: "1.0.0"
-date-released: "2026-12-01"
-repository-code: "https://github.com/elishaROBINSON/failed-cryptoanalysis"
+- name: Research archive
+version: 1.1.0
+date-released: '2026-12-01'
 preferred-citation:
   type: report
-  title: "Testing a learned Bitcoin template ranker at fixed difficulty"
+  title: What learned rankings recovered in Bitcoin proof of work
   authors:
-    - family-names: "Robinson"
-      given-names: "Robin Elisha"
-      email: "elisha.rob@gmail.com"
+  - name: Research archive
   year: 2026
-  month: 12
-  version: "1.0.0"
-  url: "https://github.com/elishaROBINSON/failed-cryptoanalysis"
+  version: 1.1.0
+references:
+- type: report
+  title: Testing a learned Bitcoin template ranker at fixed difficulty
+  authors:
+  - name: Research archive
+  year: 2026
+  version: 1.1.0
+- type: report
+  title: Selection and work accounting in SHA256d candidate ranking
+  authors:
+  - name: Research archive
+  year: 2026
+  version: 1.0.0
+- type: report
+  title: Joint and marginal entropy across a finite SHA256d input family
+  authors:
+  - name: Research archive
+  year: 2026
+  version: 1.0.0
+- type: report
+  title: What eight frozen model decisions can recover on historical Bitcoin templates
+  authors:
+  - name: Research archive
+  year: 2026
+  version: 1.0.0

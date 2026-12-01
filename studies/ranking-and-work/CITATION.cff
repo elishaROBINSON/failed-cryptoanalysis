@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: Please use the following citation when referring to this research.
+title: Selection and work accounting in SHA256d candidate ranking
+authors:
+- name: Research archive
+version: 1.0.0
+date-released: '2026-12-01'
+preferred-citation:
+  type: report
+  title: Selection and work accounting in SHA256d candidate ranking
+  authors:
+  - name: Research archive
+  year: 2026
+  version: 1.0.0

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Research archive">
+<title>What eight frozen model decisions can recover on historical Bitcoin templates</title>
+<style>
+  :root { color: #191b1c; background: #fff; font: 11.3pt/1.38 "Liberation Serif", Georgia, serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 46rem; padding: 2.5rem 1.5rem; }
+  h1, h2, h3, p, table, ol { margin: 0; }
+  h1 { font-size: 2.05rem; line-height: 1.08; letter-spacing: -.02em; margin-bottom: .48rem; }
+  h2 { font-size: 1.38rem; line-height: 1.16; margin: 1.15rem 0 .38rem; }
+  h3 { font-size: 1.08rem; line-height: 1.22; margin: .8rem 0 .28rem; }
+  p + p { margin-top: .44rem; }
+  header { border-top: 2.5px solid #222; padding-top: .85rem; }
+  .byline { font-size: 1.13rem; }
+  .pub, .note, caption, .references { font-size: .91rem; }
+  .pub { margin-top: .12rem; }
+  .abstract { margin: 1.1rem 0 .5rem; }
+  .abstract h2 { font-size: 1.05rem; }
+  .leaf + .leaf { margin-top: 2rem; }
+  .eq { text-align: center; margin: .65rem 0; font-size: 1.07rem; }
+  sup, sub { font-size: .72em; line-height: 0; }
+  figure { margin: .75rem 0 .6rem; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; font-size: .97rem; }
+  caption { text-align: left; padding: 0 0 .32rem; line-height: 1.3; }
+  th, td { text-align: right; padding: .18rem .36rem; }
+  th:first-child, td:first-child, .label { text-align: left; }
+  th { border-top: 1.5px solid #222; border-bottom: 1px solid #777; vertical-align: bottom; font-weight: 600; }
+  tbody tr:last-child td { border-bottom: 1.5px solid #222; }
+  tr.group td { border-top: 1px solid #aaa; }
+  .note { margin: .4rem 0; }
+  code { font: .82em "Liberation Mono", monospace; }
+  a { color: #184663; text-underline-offset: .15em; }
+  .references { margin: .4rem 0 0; padding-left: 1.45rem; }
+  li { margin: .23rem 0; padding-left: .1rem; }
+  @page { size: A4; margin: 20mm 24mm 19mm;
+    @bottom-left { content: "Research archive  ·  Frozen model decisions"; font: 8.4pt "Liberation Serif", serif; color: #494c4e; }
+    @bottom-right { content: counter(page); font: 9pt "Liberation Serif", serif; }
+  }
+  @media print {
+    :root { font-size: 11.15pt; }
+    body { max-width: none; padding: 0; }
+    .leaf + .leaf { break-before: page; margin-top: 0; }
+    .leaf > h2:first-child { margin-top: 0; }
+    figure, .eq { break-inside: avoid; }
+    h2, h3, caption { break-after: avoid; }
+    a { color: inherit; text-decoration: none; }
+    .scroll { overflow: visible; }
+    p { orphans: 2; widows: 2; }
+  }
+</style>
+</head>
+<body><main>
+<section class="leaf"><header><h1>What eight frozen model decisions can recover on historical Bitcoin templates</h1><p class="pub">Research report · 1 December 2026</p></header>
+<div class="abstract"><h2>Abstract</h2><p>Could an ensemble rescue individually weak template classifiers? We study eight previously recorded binary decisions on two historical groups of 4,096 witnessed Bitcoin templates and 4,096 presumed controls each. From their class-specific counts and one known intersection we prove that any deterministic rule using only these decisions can recover at most 1,741 and 1,648 winners, respectively, while calling at most 204 controls. The requirement was 2,458 winners per group. Allowing randomization at the same expected control budget still leaves both ceilings below 48%. The argument needs neither an independence assumption nor individual predictions. A second calculation on coinbase-reconstructed siblings bounds an OR across three continuous scores with separate cutoffs.</p></div>
+<h2>1. Decisions, controls and operating point</h2>
+<p>A template fixes the first 76 bytes of a Bitcoin-sized block header. A published winning nonce witnesses that at least one nonce meets its target. For each original template in this early study, a keyed hash (HMAC) generated a replacement Merkle root while the other header fields were retained. This gives a paired input for the classifiers. The construction supplies neither a corresponding rebuilt coinbase nor proof that all nonces of the replacement miss the target. We call these inputs presumed controls. The estimand is recovery of witnessed winners at a budget on these control calls.</p>
+<p>The archive contained two chronological groups from its training population, with one control per winner. Such controls support a finite bound on these flags. A positive mining-efficiency claim would also require evidence on deployable work. The eight frozen outputs are accept/reject flags from early-register scores. Both class margins and one two-model intersection were recorded on each common roster. The registrations sought strictly more than 60% winner recall with at most 5% of controls called. With 4,096 of each class this requires at least 2,458 winners and permits at most 204 controls.</p>
+<figure><table><caption><b>Table 1.</b> Numbers receiving a positive flag. W denotes witnessed winners and C denotes presumed controls. The last row is the intersection of two flags already listed.</caption><thead><tr><th>Decision</th><th>Group 1 W</th><th>Group 1 C</th><th>Group 2 W</th><th>Group 2 C</th></tr></thead><tbody>
+<tr><td>Conditional parity</td><td>127</td><td>121</td><td>136</td><td>128</td></tr>
+<tr><td>Multilayer parity</td><td>244</td><td>206</td><td>216</td><td>208</td></tr>
+<tr><td>Paired layer</td><td>227</td><td>191</td><td>219</td><td>201</td></tr>
+<tr><td>Absolute offset</td><td>214</td><td>183</td><td>190</td><td>186</td></tr>
+<tr><td>Large prototype</td><td>235</td><td>237</td><td>239</td><td>217</td></tr>
+<tr><td>Small prototype</td><td>226</td><td>223</td><td>207</td><td>193</td></tr>
+<tr><td>Equal-weight blend</td><td>259</td><td>232</td><td>231</td><td>237</td></tr>
+<tr><td>Active mask</td><td>215</td><td>190</td><td>224</td><td>195</td></tr>
+<tr class="group"><td>Paired layer ∩ large prototype</td><td>6</td><td>12</td><td>14</td><td>11</td></tr></tbody></table></figure>
+</section>
+<section class="leaf"><h2>2. A ceiling for any truth table on the eight flags</h2>
+<p>For class <i>j</i>, let <i>m</i><sub>ij</sub> be the number of positive calls by flag <i>i</i>, and let <i>d</i><sub>j</sub> be the known two-flag intersection. Summing the eight margins counts every template receiving any positive flag at least once, and the templates in the intersection at least twice. Subtracting the intersection therefore still upper-bounds the union. Additional unknown overlaps could make the union smaller.</p>
+<p class="eq"><i>U</i> = min(<i>N</i>, ∑<sub><i>i</i></sub> <i>m</i><sub>iW</sub> − <i>d</i><sub>W</sub>), &nbsp; <i>Z</i> = max(0, <i>N</i> − ∑<sub><i>i</i></sub> <i>m</i><sub>iC</sub> + <i>d</i><sub>C</sub>).</p>
+<p>Here <i>U</i> upper-bounds the number of winners with any positive flag. At least <i>Z</i> controls have the identical all-zero vector. A deterministic rule accepting that vector must accept every one of those controls, which alone exceeds the budget in each group. A feasible rule must reject the zero vector. Every winner it can accept is therefore among at most <i>U</i> templates. This covers arbitrary Boolean functions, including functions selected after inspecting outcomes. Each group may even use a different function.</p>
+<figure><table><caption><b>Table 2.</b> Finite-roster ceilings from Table 1. The randomized ceiling uses an expected cap of 204 controls per group.</caption><thead><tr><th>Quantity</th><th>Group 1</th><th>Group 2</th></tr></thead><tbody>
+<tr><td>All-zero controls, lower bound <i>Z</i></td><td>2,525</td><td>2,542</td></tr>
+<tr><td>Deterministic winners, upper bound <i>U</i></td><td>1,741 (42.50%)</td><td>1,648 (40.23%)</td></tr>
+<tr><td>Shortfall from 2,458, at least</td><td>717</td><td>810</td></tr>
+<tr><td>Randomized expected winners, upper bound</td><td>1,931.27 (47.15%)</td><td>1,844.46 (45.03%)</td></tr></tbody></table></figure>
+<p>If a randomized rule can use only the flag vector, its probability <i>q</i> of accepting an all-zero vector must be the same for every member with that vector. Expected control calls are at least <i>qZ</i>, hence <i>q</i> ≤ 204/<i>Z</i>. Giving the rule every winner with a nonzero vector yields the bound <i>U</i> + (<i>N</i> − <i>U</i>)204/<i>Z</i>. Using exactly 5% in expectation, or 204.8 controls, gives 47.17% and 45.05%. No claim of tightness or population generalization follows from the margins.</p>
+<h3>A distinct cohort with legal sibling construction</h3>
+<p>The fixed-difficulty transfer study rebuilt a sibling coinbase for each of 240 historical parents. At most 12 controls could be called. Across all higher-score cutoffs that respected that budget, the sequential, identity and parallel encoders could call at most 12, 10 and 12 winners, respectively [1]. If the OR of three threshold rules calls at most 12 controls in total, every member rule also calls at most 12. Their winner union can therefore contain <strong>at most 34 of 240</strong>, against a requirement of 145. This proof permits separate cutoffs. A rule using arbitrary joint information in the three continuous scores lies outside it.</p>
+</section>
+<section class="leaf"><h2>3. Two model changes on previously used diagnostics</h2>
+<p>Both diagnostics in this section used siblings reconstructed from their original blocks’ coinbases. A separate 128-pair diagnostic compared a mixer that shared information across adjacent bit positions with a position-local comparator. The adjacent-position model called four witnessed winners and one control at its recorded operating point. The comparator called five winners and two controls. Within matched pairs the new model strictly ranked the winner above its sibling 68 times and the comparator did so 67 times. Neither had within-pair ties.</p>
+<p>For any common higher-score cutoff, a called winner whose paired control is rejected must be a strict pair win. Each remaining called winner has a called control with the same parent. Consequently winner calls cannot exceed strict pair wins plus control calls. At a cap of six controls, the models can call at most 74 and 73 winners. Both fall short of the 77 required. This inequality uses just the paired counts and the one-to-one roster.</p>
+<p>Another experiment weighted difficult control examples during training. On a previously used 256-pair diagnostic at compact target <code>0x1701e5ac</code>, an earlier 284-parameter fit called four winners and 12 controls. The companion paper’s 256-pair development cohort used a different model and target (<code>0x17021673</code>). The modified fit called nine winners and ten controls at its fixed cutoff. Its pooled AUC rose from 0.48236 to 0.49947 and its strict matched wins rose from 126 to 131. Sweeping each score at a cap of 12 controls still recovered only four and nine winners, respectively. The requirement was 154. The second fit improved these diagnostic numbers, and those reused pairs cannot estimate its transfer to fresh parents.</p>
+<h2>4. What the bounds say about learning</h2>
+<p>Thresholding a continuous model score into a single bit can give many inputs the same representation. Here thousands of controls received the same eight-bit vector. The control budget forces every deterministic combiner to give those inputs the same negative decision, even if their underlying scores or header features differ. The failure is identifiable at the level of the representation actually delivered to the ensemble.</p>
+<p>Changing the underlying features, adding a model with different coverage, or retaining the real-valued scores changes the information available to the rule. The eight-flag ceiling gives no bound for those settings. High recall on witnessed templates would itself still need an equal-work test at the claimed target. The class balance in these historical comparisons was fixed by design.</p>
+<h3>Data, verification and reference</h3>
+<p>The study folder includes the eight class margins, one measured intersection, the two follow-up grades in aggregate form, and a standard-library checker. It derives the ceilings directly from the integers and checks the related three-score result against the first paper’s grade. Individual calls and joint score vectors are outside the release. AI-assisted methods review checked the control construction, arithmetic and scope of the proof.</p>
+<ol class="references"><li><i>Testing a learned Bitcoin template ranker at fixed difficulty.</i> Research archive (2026), §§2–4. Companion report on the coinbase-reconstructed cohort and its threshold sweeps.</li></ol>
+</section>
+</main></body>
+</html>
