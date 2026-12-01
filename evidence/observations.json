@@ -1,0 +1,141 @@
+{
+  "cohorts": {
+    "same_target": {
+      "height_band": [
+        975441,
+        975740
+      ],
+      "parents": 240,
+      "rows": 480,
+      "heights_considered": 245,
+      "nbits": "1701e5ac",
+      "intake_record_sha256": "9071cebcaba689269598e75b059cd1cca90f95b418b66b779b589ce8cca78eec"
+    },
+    "calibration": {
+      "height_band": [
+        976000,
+        976319
+      ],
+      "parents": 256,
+      "rows": 256,
+      "nbits": "17021673",
+      "parent_disjoint": true,
+      "intake_record_sha256": "b3760b44a4b0b81dcd0c1d7f103d320861ce63ed3680d3e94ddadba8fcc67fa6"
+    },
+    "development": {
+      "height_band": [
+        976512,
+        976831
+      ],
+      "parents": 256,
+      "rows": 512,
+      "nbits": "17021673",
+      "parent_disjoint": true,
+      "intake_record_sha256": "028ac296bbdc188483ecd6892539aeadd516a8adfa0fba749807acf473d7e776"
+    }
+  },
+  "soft_round_probe": {
+    "starts_per_length": 64,
+    "probability_clamp": 1e-07,
+    "rows": [
+      {
+        "rounds": 1,
+        "hard_mixed_bit_pct": 100.0,
+        "soft_mixed_bit_pct": 100.0,
+        "soft_exact_state_pct": 100.0
+      },
+      {
+        "rounds": 2,
+        "hard_mixed_bit_pct": 100.0,
+        "soft_mixed_bit_pct": 100.0,
+        "soft_exact_state_pct": 100.0
+      },
+      {
+        "rounds": 4,
+        "hard_mixed_bit_pct": 100.0,
+        "soft_mixed_bit_pct": 99.95,
+        "soft_exact_state_pct": 98.44
+      },
+      {
+        "rounds": 8,
+        "hard_mixed_bit_pct": 100.0,
+        "soft_mixed_bit_pct": 49.44,
+        "soft_exact_state_pct": 0.0
+      },
+      {
+        "rounds": 16,
+        "hard_mixed_bit_pct": 100.0,
+        "soft_mixed_bit_pct": 50.49,
+        "soft_exact_state_pct": 0.0
+      },
+      {
+        "rounds": 32,
+        "hard_mixed_bit_pct": 100.0,
+        "soft_mixed_bit_pct": 50.29,
+        "soft_exact_state_pct": 0.0
+      },
+      {
+        "rounds": 64,
+        "hard_mixed_bit_pct": 100.0,
+        "soft_mixed_bit_pct": 50.34,
+        "soft_exact_state_pct": 0.0
+      }
+    ],
+    "source_report_sha256": "07917359440817addf3ffc7f3e3769e4e4d331349ce39f60b9158c509fcd91d3"
+  },
+  "single_miner_windows": {
+    "templates_per_full_batch": 400,
+    "windows": [
+      {
+        "stage": "baseline",
+        "duration_seconds": 120.0,
+        "sample_count": 121,
+        "dispatched": 44544,
+        "mean_dispatched_per_second": 371.21,
+        "queue_empty_samples": 11,
+        "job_changes": 4,
+        "sampled_one_minute_hashrate_sd_gh_s": 53.11
+      },
+      {
+        "stage": "lookahead_with_immediate_flush",
+        "duration_seconds": 120.0,
+        "sample_count": 121,
+        "dispatched": 45898,
+        "mean_dispatched_per_second": 382.49,
+        "queue_empty_samples": 3,
+        "job_changes": 5,
+        "sampled_one_minute_hashrate_sd_gh_s": 52.44
+      },
+      {
+        "stage": "final",
+        "duration_seconds": 120.0,
+        "sample_count": 121,
+        "dispatched": 47539,
+        "mean_dispatched_per_second": 396.17,
+        "queue_empty_samples": 1,
+        "job_changes": 4,
+        "sampled_one_minute_hashrate_sd_gh_s": 53.46
+      }
+    ],
+    "timing_source_sha256": "b4ce18e4e0fe60b5fc855ec0347de29bc48e124f4be38d7a4143887090954eaf"
+  },
+  "pool_observation": {
+    "receipt_records": 560,
+    "distinct_accepted_hashes": 276,
+    "accepted_with_recorded_score": 220,
+    "accepted_above_cutoff": 132,
+    "distinct_passing_templates_with_accepted_share": 132,
+    "network_hits_in_receipts": 0,
+    "recorded_network_hits": 0,
+    "gateway_counts": {
+      "since": "2026-11-30T19:47:07.019568+00:00",
+      "updated_at": "2026-11-30T22:03:52.779682+00:00",
+      "cutoff": 1.5290118151565444,
+      "scored": 49833344,
+      "passed": 2166935,
+      "sent": 3258000,
+      "sent_passed": 2052273
+    },
+    "receipt_source_sha256": "43e8aba4200454178a54e8b64b1092dec77f68133c8db3d4db6ea68c5b12a910"
+  }
+}

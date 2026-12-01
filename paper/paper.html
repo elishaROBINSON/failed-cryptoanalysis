@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testing a learned Bitcoin template ranker at fixed difficulty</title>
+<meta name="author" content="Robin Elisha Robinson">
+<meta name="description" content="A matched-parent negative result for Fuzzy-A1 on Bitcoin mainnet templates, with exact cutoff bounds and a live dispatch pilot.">
+<style>
+  :root { color: #191b1c; background: #fff; font: 11.3pt/1.38 "Liberation Serif", Georgia, serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 46rem; padding: 2.5rem 1.5rem; }
+  h1, h2, h3, p, table, ol { margin: 0; }
+  h1 { font-size: 2.05rem; line-height: 1.08; letter-spacing: -.02em; margin-bottom: .48rem; }
+  h2 { font-size: 1.38rem; line-height: 1.16; margin: 1.15rem 0 .38rem; }
+  h3 { font-size: 1.08rem; line-height: 1.22; margin: .8rem 0 .28rem; }
+  p + p { margin-top: .44rem; }
+  header { border-top: 2.5px solid #222; padding-top: .85rem; }
+  .byline { font-size: 1.13rem; }
+  .pub, .note, caption, .references { font-size: .91rem; }
+  .pub { margin-top: .12rem; }
+  .abstract { margin: 1.1rem 0 .5rem; }
+  .abstract h2 { font-size: 1.05rem; }
+  .leaf + .leaf { margin-top: 2rem; }
+  .eq { text-align: center; margin: .65rem 0; font-size: 1.07rem; }
+  sup, sub { font-size: .72em; line-height: 0; }
+  figure { margin: .75rem 0 .6rem; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; font-size: .97rem; }
+  caption { text-align: left; padding: 0 0 .32rem; line-height: 1.3; }
+  th, td { text-align: right; padding: .18rem .36rem; }
+  th:first-child, td:first-child, .label { text-align: left; }
+  th { border-top: 1.5px solid #222; border-bottom: 1px solid #777; vertical-align: bottom; font-weight: 600; }
+  tbody tr:last-child td { border-bottom: 1.5px solid #222; }
+  tr.group td { border-top: 1px solid #aaa; }
+  .note { margin: .4rem 0; }
+  code { font: .82em "Liberation Mono", monospace; }
+  a { color: #184663; text-underline-offset: .15em; }
+  .references { margin: .4rem 0 0; padding-left: 1.45rem; }
+  li { margin: .23rem 0; padding-left: .1rem; }
+  @page { size: A4; margin: 20mm 24mm 19mm;
+    @bottom-left { content: "Robinson  ·  Testing a learned Bitcoin template ranker"; font: 8.4pt "Liberation Serif", serif; color: #494c4e; }
+    @bottom-right { content: counter(page); font: 9pt "Liberation Serif", serif; }
+  }
+  @media print {
+    :root { font-size: 11.15pt; }
+    body { max-width: none; padding: 0; }
+    .leaf + .leaf { break-before: page; margin-top: 0; }
+    .leaf > h2:first-child { margin-top: 0; }
+    figure, .eq { break-inside: avoid; }
+    h2, h3, caption { break-after: avoid; }
+    a { color: inherit; text-decoration: none; }
+    .scroll { overflow: visible; }
+    p { orphans: 2; widows: 2; }
+  }
+</style>
+</head>
+<body>
+<main>
+<section class="leaf" aria-labelledby="title">
+<header>
+  <h1 id="title">Testing a learned Bitcoin template ranker at fixed difficulty</h1>
+  <p class="byline">Robin Elisha Robinson</p>
+  <p class="pub">Research report · 1 December 2026 · Version 1.0.0<br><a href="mailto:elisha.rob@gmail.com">elisha.rob@gmail.com</a></p>
+</header>
+<div class="abstract">
+  <h2>Abstract</h2>
+  <p>Can a miner identify promising Bitcoin header templates before searching their nonces? Fuzzy-A1 maps early SHA-256 registers to a score for the entire 32-bit nonce range. At one network difficulty, it ranked a historically mined template above a matched sibling in 472 of 512 training pairs (92.19%). With the model and difficulty held fixed, it won 125 of 240 new pairs (52.08%). Even the best cutoff accepting at most 12 sibling controls caught only 12 of 240 witnessed winners. On a separately calibrated development cohort, it called 9 of 256 winners and 12 of 256 controls. The observed rankings rule out the prespecified operating point on both cohorts for every cutoff in the registered direction. A live pilot recorded 276 distinct pool-accepted shares and zero network-target hits. These results establish a failure of transfer for the fitted score and quantify how much lowering its cutoff could possibly recover.</p>
+</div>
+<h2>1. Research question</h2>
+<p>A Bitcoin miner varies a four-byte nonce in an 80-byte header and compares the resulting double SHA-256 digest with a target [1, 2]. Here a <em>template</em> is the fixed 76-byte header prefix. A template is a <em>winner</em> if at least one of its 2<sup>32</sup> nonces produces a digest, interpreted as the Bitcoin proof-of-work integer, at or below the network target <i>T</i>. Observing the mined nonce proves existence. Establishing absence is considerably harder.</p>
+<p>A template ranker would be useful if, before any nonce search, its score selected a subset with more such winners per unit of work. The historical benchmark asked for more than 60% of witnessed winners at a call rate of at most 5% on matched controls. The live miner provided a separate check that high-scoring work could reach real hardware. Its share receipts measure an easier pool target [3].</p>
+<h3>Null model and related work</h3>
+<p>In a random-oracle model, each distinct, previously unqueried header has probability <i>p</i> = (<i>T</i> + 1)/2<sup>256</sup> of meeting an inclusive target. A search of <i>q</i> distinct headers has hit probability 1 − (1 − <i>p</i>)<sup><i>q</i></sup>. Equal budgets at equal targets therefore give the same odds under that model. Bitcoin security analyses use random-oracle abstractions [4]. Whether a proposed shortcut transfers on the concrete SHA256d function is an empirical question.</p>
+<p>Baniata and Kertesz evaluated a learned starting nonce using its numerical distance from the recorded winning nonce [5, §IV]. Our endpoint concerns which prefix to allocate work to before searching any nonce. The outcomes and units of comparison differ.</p>
+<p>A related shortcut looks for zeros in the final digest words H7 and H6, the high 64 bits in Bitcoin comparison order after byte conversion. At both study targets these words must be zero. Even given those zeros, the remaining 192 bits must still meet the target. For uniformly random digests at <code>0x1701e5ac</code>, only about one in 34,544 such digests qualifies. A method that produces more true two-word hits at equal work could help if this conditional success rate holds. Accuracy on an early proxy leaves both quantities to be verified.</p>
+</section>
+
+<section class="leaf" aria-labelledby="method">
+<h2 id="method">2. Methods</h2>
+<h3>Matched parents and reference outcomes</h3>
+<p>For each enrolled historical mainnet block, the intake verified the original header and coinbase evidence. Its published nonce witnesses a network-target hit. A predetermined edit to the coinbase produced a reconstructed sibling with a new Merkle root and the same parent hash, version, timestamp and compact target (<code>nBits</code>). The sibling is a <em>presumed control</em>. The number of siblings certified to miss over the full nonce range is zero. A control call rate is therefore measurable, while the physical false-positive rate remains unknown.</p>
+<p>The fits used 1,024 parent pairs (2,048 templates). The matched-difficulty training reference covers 512 of those pairs at <code>0x1701e5ac</code>. The original development protocol used 256 parent-disjoint calibration controls (heights 976000–976319) followed in block order by 256 development pairs (976512–976831), all at <code>0x17021673</code>. Each encoder had its own cutoff, the 13th largest calibration-control score. A positive call required a strictly higher score. All development scores and calls were fixed before outcomes were joined. The sequential cutoff was 1.5290118151565444.</p>
+<p>After the development gate failed, a follow-up returned to the earlier difficulty epoch. It enrolled the first 240 eligible new parents in heights 975441–975740, after training at the same <code>0x1701e5ac</code> target. Scores from all three original checkpoints were locked before joining labels. The best cutoff subsequently obtainable on those scores serves as a retrospective ceiling. The independent validation and separate 1,000-template final test received no predictions in either experiment.</p>
+<h3>Pre-nonce representation and fitted score</h3>
+<p>“P68” denotes the register state after the first 64-byte compression and four updates of the nonce-containing block of the first SHA-256. At the fourth update, the nonce schedule word <i>w</i> enters two modular sums. A template fixes their offsets <i>o</i><sub>a</sub> and <i>o</i><sub>e</sub>. Over the full nonce range the allowed triples are</p>
+<p class="eq">(<i>w</i>, <i>a</i>, <i>e</i>) = (<i>w</i>, <i>w</i> + <i>o</i><sub>a</sub>, <i>w</i> + <i>o</i><sub>e</sub>) modulo 2<sup>32</sup>.</p>
+<p>Fuzzy-A1 accepts two banks of eight normalized 32-bit words and all 256 target bits. A sequential additive coupling updates the second bank from the first, then the first from the updated second. The parallel control uses the original banks for both updates. The identity control passes them through. Each arm fits its own dense head (272 inputs, 64 hidden units, 1,024 outputs) using class-balanced binary cross-entropy and 192 AdamW updates. Scoring uses packet fields available before nonce search. The mined nonce, final digest and outcome labels are withheld.</p>
+<p>The head produces 16 normalized weight tables. Each table assigns mass to the 64 possible two-bit slices of the three words. A four-state carry computation sums their products over exactly the allowed triples. If this mass is <i>M</i>, the score is ln(<i>M</i>) + 64 ln 2 + a fitted intercept. Under uniform weights each triple has mass 64<sup>−16</sup>. Each <i>w</i> gives one legal triple at every offset pair, so <i>M</i> = 2<sup>32</sup>/64<sup>16</sup> = 2<sup>−64</sup> for every template. The uniform score equals the intercept. Learned, nonuniform weights can separate templates. Whether their mass tracks a final target hit must be measured on new parents.</p>
+</section>
+
+<section class="leaf" aria-labelledby="results">
+<h2 id="results">3. Results on unseen parents</h2>
+<p>A <em>matched win</em> means the winner scored strictly above its own sibling. Pooled area under the ROC curve (AUC) compares every winner with every control, counting a cross-class tie as half a win. Parent-specific shifts can change pooled AUC while preserving every within-parent order. Consequently, a matched win rate above 50% can coexist with pooled AUC below 0.5. The <i>N</i><sup>2</sup> comparisons share templates.</p>
+<figure class="scroll">
+<table>
+<caption><b>Table 1.</b> Fuzzy-A1 and both encoder controls. For the two held-out cohorts, the last column counts witnessed winners and presumed controls above cutoff, respectively.</caption>
+<thead><tr><th>Cohort</th><th class="label">Encoder</th><th>Matched wins</th><th>Pooled AUC</th><th>Calls (W / C)</th></tr></thead>
+<tbody>
+<tr><td>Training, same target</td><td class="label">Sequential</td><td>472 / 512</td><td>0.926785</td><td>—</td></tr>
+<tr class="group"><td>Same-target transfer</td><td class="label">Sequential</td><td>125 / 240</td><td>0.51321</td><td>12 / 12</td></tr>
+<tr><td></td><td class="label">Identity</td><td>120 / 240</td><td>0.50813</td><td>10 / 12</td></tr>
+<tr><td></td><td class="label">Parallel</td><td>121 / 240</td><td>0.51411</td><td>12 / 12</td></tr>
+<tr class="group"><td>Development</td><td class="label">Sequential</td><td>134 / 256</td><td>0.49355</td><td>9 / 12</td></tr>
+<tr><td></td><td class="label">Identity</td><td>133 / 256</td><td>0.49445</td><td>17 / 15</td></tr>
+<tr><td></td><td class="label">Parallel</td><td>132 / 256</td><td>0.49510</td><td>9 / 8</td></tr>
+</tbody>
+</table>
+<p class="note">Same-target calls use each arm’s best strict cutoff at ≤12 controls. Development uses the earlier fixed cutoffs. There were zero within-parent ties in all six unseen-cohort rows.</p>
+</figure>
+<p>Under its fixed development rule the sequential model recovered 3.52% of winners and called 4.69% of controls. Descriptive 95% chronological-block intervals were 0.78–7.42% and 2.34–7.42%, respectively. The grade resampled eight contiguous blocks of 32 parents with replacement, 8,192 times, preserving each pair and arm. These intervals describe variability across the enrolled blocks. The matched-target experiment shows that changing the Bitcoin difficulty was unnecessary for the training advantage to disappear.</p>
+<h2>4. Can lowering the cutoff rescue the score?</h2>
+<p>Let <i>U</i> be pooled win credit, equal to AUC × <i>N</i><sup>2</sup> for <i>N</i> winners and <i>N</i> controls. If a strict threshold accepts <i>W</i> winners and <i>C</i> controls, those winners outrank all <i>N − C</i> rejected controls. Thus <i>U ≥ W(N − C)</i>. The registered counts require 33,060 credits (145 × 228) on transfer and 37,576 (154 × 244) on development. The sequential score has only 29,561 and 32,345. Every tested arm falls below its required bound. These are finite-cohort statements about all strict cutoffs in the higher-score direction.</p>
+<p>Take a strict cutoff that calls <i>W</i><sub>0</sub> winners and at most <i>C</i><sub>0</sub> controls. Such a cutoff attains the reported transfer ceiling (12, 12). The fixed development cutoff gives (9, 12). Obtaining <i>W</i> &gt; <i>W</i><sub>0</sub> requires lowering the cutoff. The old winners still outrank all previously rejected controls, and each additional winner outranks all controls still rejected. Counting these disjoint sets of winners gives</p>
+<p class="eq"><i>U</i> ≥ <i>W</i><sub>0</sub>(<i>N</i> − <i>C</i><sub>0</sub>) + (<i>W</i> − <i>W</i><sub>0</sub>)(<i>N</i> − <i>C</i>).</p>
+<p>To reach 145 transfer winners, the sequential score would have to accept <strong>at least 39 of 240 controls (16.25%)</strong>. To reach 154 development winners it would have to accept <strong>at least 49 of 256 (19.14%)</strong>. Actual control counts could be higher. Attaining these lower bounds would require the appropriate score ordering.</p>
+</section>
+
+<section class="leaf" aria-labelledby="diagnostics">
+<h2 id="diagnostics">5. Where the approximations lose information</h2>
+<p>The P68 sum preserves the two modular carries exactly. Its output measures how much learned mass lies on an early register constraint. The final comparator operates on the subsequent double hash. A score can therefore model the early constraint accurately while leaving the later event unresolved. Two separate experiments locate more specific limits in other representations.</p>
+<h3>Soft propagation through SHA-256 rounds</h3>
+<p>A primitive-supervised circuit started at exact states, using 64 randomly selected starts per length in a chronological development interval. Hard feedback rounded each bit after each round. Soft feedback returned marginal bit probabilities to the next round. The probability-to-logit step clipped values to [10<sup>−7</sup>, 1 − 10<sup>−7</sup>], introducing small perturbations even at deterministic endpoints. The mixed-bit metric covers the two updated words, <i>a</i> and <i>e</i>. Full-state exactness requires all eight words to agree.</p>
+<figure class="scroll">
+<table>
+<caption><b>Table 2.</b> Rollout accuracy by number of rounds, in percent.</caption>
+<thead><tr><th>Metric</th><th>1</th><th>2</th><th>4</th><th>8</th><th>16</th><th>32</th><th>64</th></tr></thead>
+<tbody>
+<tr><td>Hard mixed bits</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><td>Soft mixed bits</td><td>100</td><td>100</td><td>99.95</td><td>49.44</td><td>50.49</td><td>50.29</td><td>50.34</td></tr>
+<tr><td>Soft full state</td><td>100</td><td>100</td><td>98.44</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table>
+</figure>
+<p>Two fair bits can be identical or complementary. In both cases their individual marginals are ½, yet their XOR is always zero in the first case and always one in the second. Carry paths also reuse information. Marginals alone cannot distinguish these cases. Table 2 measures this implementation’s sensitivity to repeated soft feedback from perturbed states. It does not isolate a cause of Fuzzy-A1’s transfer gap or establish an eight-round limit for other models.</p>
+<h3>Exact projection of a partial circuit</h3>
+<p>On one other public prefix, a symbolic relaxation retained 20,567 nonlinear gates from a target-constrained SHA256d circuit. An exact joint projection of a 15-gate tail admitted all eight interface values. Factoring the remaining constraints proved that each of the 2<sup>32</sup> source words had a completion within the relaxation. The retained constraints therefore exclude zero nonce words. Deciding which of those completions could survive the full comparison requires the omitted dependencies.</p>
+<h2>6. Live implementation and pool receipts</h2>
+<p>A laptop sent ranked batches of 400 templates to one LuckyMiner BM1370. Across three successive 120-second windows, baseline dispatch, lookahead with immediate flush, and lookahead retaining still-valid work reached 371.21, 382.49 and 396.17 ASIC job dispatches per second. The queue was empty at 11, 3 and 1 of 121 samples. Baseline and final one-minute hashrate samples had similar standard deviations (53.11 and 53.46 GH/s). Dispatch counts work issued to the chip. They do not measure completed nonce sweeps.</p>
+<p>The logs contain 276 distinct accepted pool shares. Of the 220 with recorded scores, 132 came from 132 distinct above-cutoff templates. The gateway scored 49,833,344 candidates and 4.35% passed. Of 3,258,000 sent, 62.99% passed. The resulting 60% share fraction (132/220) reflects selected work with incomplete score coverage. Nonce exposure by group was unmeasured and the pilot recorded zero network-target hits. A lift in block discovery or hashes per joule cannot be estimated from these counts.</p>
+</section>
+
+<section class="leaf" aria-labelledby="limits">
+<h2 id="limits">7. Interpretation and limitations</h2>
+<p>For this model the practical failure appears before live deployment. A strong in-sample ranking vanished on new parents while the difficulty, checkpoint and scoring code were held fixed. The exact cutoff bounds rule out a calibration-only explanation for missing the specified operating point on these two score tables. The data leave open memorization, training-specific covariates and differences in how mined and reconstructed templates were generated. This study does not distinguish those explanations.</p>
+<p>Historical winners are selected precisely because someone found a valid nonce. The paired benchmark deliberately contains equal numbers of winners and controls. Its measured recall describes recovery of those witnessed winners. The study cannot infer the positive predictive value among naturally occurring mining jobs, the true prevalence of winning templates, or a small advantage on all future parents. Only two target settings enter the transfer comparison. The one-device pilot used successive scheduling configurations with changing jobs, no randomized unranked arm and no per-arm hash budget.</p>
+<p>The distinction suggests a test for a future claim. Freeze the score and decision rule before outcome access, enroll fresh parents at a matched target, and report both paired ordering and winner recall at the proposed control budget. A mining-efficiency claim additionally needs randomized equal-hash or equal-energy exposure, including scoring cost, and an explicit hit target. A pool share can validate the delivery and return path. A harder claim requires evidence at its stated target.</p>
+<h2>8. Data, code and contributions</h2>
+<p>The accompanying repository contains the original aggregate training and grading receipts, a circuit-verification summary, curated rollout and hardware measurements, checksums and a standard-library Python verifier. The verifier reproduces the arithmetic, the threshold bounds and the uniform-overlap check. Row-level scores, raw datasets and the circuit witness chain are outside this release. Repeating the fits, recomputing AUC and bootstrap intervals from individual pairs, or reconstructing the circuit proof requires additional inputs. The report and editable source are archived together in Git. <a href="https://github.com/elishaROBINSON/failed-cryptoanalysis">github.com/elishaROBINSON/failed-cryptoanalysis</a></p>
+<p>Robin Elisha Robinson directed the investigation and contributed the mining setup. OpenAI Codex assisted with analysis, manuscript preparation and artifact verification. Thread 4, an AI research assistant, reviewed the threshold argument and identified the numerical perturbation in the soft-round diagnostic. This technical report has not undergone journal or conference peer review.</p>
+<h2>References</h2>
+<ol class="references">
+<li>S. Nakamoto. <i>Bitcoin: A Peer-to-Peer Electronic Cash System.</i> 2008, §4. <a href="https://bitcoin.org/bitcoin.pdf">bitcoin.org/bitcoin.pdf</a></li>
+<li>National Institute of Standards and Technology. <i>Secure Hash Standard (SHS).</i> FIPS PUB 180-4, 2015, §6.2. <a href="https://doi.org/10.6028/NIST.FIPS.180-4">doi:10.6028/NIST.FIPS.180-4</a></li>
+<li>Bitcoin Developer Guide. <i>Mining.</i> Sections on solo and pool mining. Accessed 1 December 2026. <a href="https://developer.bitcoin.org/devguide/mining.html">developer.bitcoin.org/devguide/mining.html</a></li>
+<li>J. Garay, A. Kiayias and N. Leonardos. The Bitcoin Backbone Protocol: Analysis and Applications. <i>EUROCRYPT 2015</i>, LNCS 9057, pp. 281–310. <a href="https://doi.org/10.1007/978-3-662-46803-6_10">doi:10.1007/978-3-662-46803-6_10</a></li>
+<li>H. Baniata and A. Kertesz. Approaches to Overpower Proof-of-Work Blockchains Despite Minority. <i>IEEE Access</i> 11, 2023, §IV. <a href="https://doi.org/10.1109/ACCESS.2023.3234322">doi:10.1109/ACCESS.2023.3234322</a></li>
+</ol>
+</section>
+</main>
+</body>
+</html>

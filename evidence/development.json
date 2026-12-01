@@ -1,0 +1,101 @@
+{
+  "absolute_gate_passed": false,
+  "arms": {
+    "identity": {
+      "control_cutoff_ties": 0,
+      "control_true": 15,
+      "cutoff": 1.2589554886633998,
+      "pooled_auc": 0.49444580078125,
+      "presumed_controls_total": 256,
+      "within_parent_wins_ties_losses": [
+        133,
+        0,
+        123
+      ],
+      "witnessed_cutoff_ties": 0,
+      "witnessed_total": 256,
+      "witnessed_true": 17
+    },
+    "parallel": {
+      "control_cutoff_ties": 0,
+      "control_true": 8,
+      "cutoff": 1.4506316446275151,
+      "pooled_auc": 0.4951019287109375,
+      "presumed_controls_total": 256,
+      "within_parent_wins_ties_losses": [
+        132,
+        0,
+        124
+      ],
+      "witnessed_cutoff_ties": 0,
+      "witnessed_total": 256,
+      "witnessed_true": 9
+    },
+    "sequential": {
+      "control_cutoff_ties": 0,
+      "control_true": 12,
+      "cutoff": 1.5290118151565444,
+      "pooled_auc": 0.4935455322265625,
+      "presumed_controls_total": 256,
+      "within_parent_wins_ties_losses": [
+        134,
+        0,
+        122
+      ],
+      "witnessed_cutoff_ties": 0,
+      "witnessed_total": 256,
+      "witnessed_true": 9
+    }
+  },
+  "certified_negative_count": 0,
+  "comparison_gate_passed": false,
+  "cutoff_lock_sha256": "0f20587d17ad68ecec915b46387d1b8df58cfe328b7176460f904b3c4e6449a4",
+  "gate_passed": false,
+  "grade_release_sha256": "52219d00279adf4809c443122ec63da69ca09681b4a33100253a6837de0889b9",
+  "nbits": "17021673",
+  "parents": 256,
+  "role": "native_development",
+  "score_lock_sha256": "f7f194cbabeda471186e0ed311abc5a831df2ff054df796b0760410d35211b1b",
+  "whole_parent_block_intervals": {
+    "identity:presumed_control": [
+      0.02734375,
+      0.08984375
+    ],
+    "identity:witnessed": [
+      0.03515625,
+      0.1015625
+    ],
+    "parallel:presumed_control": [
+      0.015625,
+      0.046875
+    ],
+    "parallel:witnessed": [
+      0.0078125,
+      0.07421875
+    ],
+    "sequential:presumed_control": [
+      0.0234375,
+      0.07421875
+    ],
+    "sequential:witnessed": [
+      0.0078125,
+      0.07421875
+    ],
+    "sequential_minus_identity:presumed_control": [
+      -0.02734375,
+      0.0
+    ],
+    "sequential_minus_identity:witnessed": [
+      -0.0546875,
+      -0.0078125
+    ],
+    "sequential_minus_parallel:presumed_control": [
+      0.00390625,
+      0.03125
+    ],
+    "sequential_minus_parallel:witnessed": [
+      -0.015625,
+      0.015625
+    ]
+  }
+}
